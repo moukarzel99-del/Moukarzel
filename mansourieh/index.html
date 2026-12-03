@@ -310,7 +310,7 @@ Object.assign(M, {
   facade: mat({ color: 0xe7dcc8, roughness: 1 }), roof: mat({ color: 0xa8573a, roughness: 1 }),
 });
 M.wall.color.set(0xe7ddcc); M.ceiling.color.set(0xf4f0e8); M.skirting.color.set(0xf5f0e7);
-M.wood = M.oakwood; M.darkwood = M.walnut; M.door = mat({ map: furnWood(32, 40, 58), roughness: .5 }, 1.2); M.doorDark = M.door;
+M.wood = M.oakwood; M.darkwood = M.walnut; M.door = mat({ map: (() => { const t = plankTex({ S: 1024, rows: 1, min: 1024, max: 1024, h: 32, s: 38, l: 59, dl: 0, grain: 260, knots: 0, seam: '0,0,0', gap: 0, gapW: 0 }); t.rotation = Math.PI / 2; return t; })(), roughness: .5 }, 2.6); M.doorDark = M.door;
 M.grass.color.set(0xa7a585); M.stone = mat({ map: stoneTex('#ece6da', '150,140,125'), roughness: .3 }, 1.2);
 
 /* ================= shell: floors, walls, ceiling ================= */
@@ -387,8 +387,9 @@ for (const o of house.openings) {
   }
   if (o.type === 'door') {
     doorLeaf(o); const c = .06, e = .014;                  // oak frame around the opening, both faces
-    if (alongX) for (const [zf, s] of [[z0, -1], [z1, 1]]) { box(world, M.door, x0 - c, zf, x0, zf + s * e, 0, o.head + c, false); box(world, M.door, x1, zf, x1 + c, zf + s * e, 0, o.head + c, false); box(world, M.door, x0, zf, x1, zf + s * e, o.head, o.head + c, false); }
-    else for (const [xf, s] of [[x0, -1], [x1, 1]]) { box(world, M.door, xf, z0 - c, xf + s * e, z0, 0, o.head + c, false); box(world, M.door, xf, z1, xf + s * e, z1 + c, 0, o.head + c, false); box(world, M.door, xf, z0, xf + s * e, z1, o.head, o.head + c, false); }
+    const fr = (xa, za, xb, zb, y0, y1) => box(world, M.door, Math.min(xa, xb), Math.min(za, zb), Math.max(xa, xb), Math.max(za, zb), y0, y1, false);
+    if (alongX) for (const [zf, s] of [[z0, -1], [z1, 1]]) { fr(x0 - c, zf, x0, zf + s * e, 0, o.head + c, false); fr(x1, zf, x1 + c, zf + s * e, 0, o.head + c, false); fr(x0, zf, x1, zf + s * e, o.head, o.head + c, false); }
+    else for (const [xf, s] of [[x0, -1], [x1, 1]]) { fr(xf, z0 - c, xf + s * e, z0, 0, o.head + c, false); fr(xf, z1, xf + s * e, z1 + c, 0, o.head + c, false); fr(xf, z0, xf + s * e, z1, o.head, o.head + c, false); }
     if (o.closed) solid(x0, z0, x1, z1);
   }
 }
