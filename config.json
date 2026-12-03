@@ -1,0 +1,12 @@
+{
+  "name": "Classified Burger",
+  "tagline": "Smashed burgers, delivered.",
+  "currencySymbol": "$",
+  "whatsappNumber": "",
+  "instagram": "https://www.instagram.com/classifiedburger",
+  "deliveryFee": 0,
+  "deliveryFeeNote": "Delivery fee is confirmed with you on WhatsApp.",
+  "minOrder": 0,
+  "pickupEnabled": true,
+  "timezone": "Asia/Beirut"
+}

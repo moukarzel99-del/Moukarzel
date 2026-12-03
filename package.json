@@ -1,0 +1,14 @@
+{
+  "name": "classified-burger-ordering",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online ordering link and kitchen dashboard for Classified Burger",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

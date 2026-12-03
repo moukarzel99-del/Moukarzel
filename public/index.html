@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>Classified Burger — Order online</title>
+  <meta name="description" content="Order Classified Burger online: smashed burgers, loaded fries and bites, delivered.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="stamp" aria-hidden="true">
+        <span class="stamp-top">★ ★ ★</span>
+        <span class="stamp-main">Classified</span>
+        <span class="stamp-sub">Burger</span>
+      </div>
+      <h1 class="sr-only">Classified Burger</h1>
+      <p class="tagline" id="tagline"></p>
+      <p class="pill" id="openPill" hidden></p>
+    </div>
+  </header>
+
+  <nav class="cats" id="cats" aria-label="Menu sections"></nav>
+
+  <main id="menuView">
+    <p class="banner" id="closedBanner" hidden>We are closed right now. You can browse the menu and order when we reopen.</p>
+    <div id="menu" class="menu"><p class="loading">Loading the menu…</p></div>
+    <footer class="foot">
+      <a id="igLink" href="#" target="_blank" rel="noopener">Follow us on Instagram</a>
+      <span>Cash on delivery</span>
+    </footer>
+  </main>
+
+  <main id="orderView" class="order-view" hidden></main>
+
+  <button class="cartbar" id="cartBar" type="button" hidden></button>
+
+  <dialog id="itemDialog" class="sheet" aria-labelledby="itemTitle"></dialog>
+  <dialog id="cartDialog" class="sheet" aria-labelledby="cartTitle"></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

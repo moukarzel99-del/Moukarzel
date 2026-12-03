@@ -1,0 +1,133 @@
+[
+  {
+    "id": "bites",
+    "name": "The Bites",
+    "items": [
+      {
+        "id": "fries",
+        "name": "Fries",
+        "desc": "Crispy golden fries, served with our house ketchup.",
+        "price": 4,
+        "options": [
+          { "id": "spices", "name": "Extras", "min": 0, "max": 1,
+            "choices": [ { "id": "spices", "name": "Add spices", "price": 0 } ] }
+        ]
+      },
+      {
+        "id": "fries-co",
+        "name": "Fries & Co",
+        "desc": "A bowl of fries, made your way. Add your favorite toppings and finish it with the sauces of your choice.",
+        "price": 9,
+        "options": [
+          { "id": "protein", "name": "Choose your protein", "min": 1, "max": 1,
+            "choices": [
+              { "id": "chicken", "name": "Crispy Fried Chicken", "price": 0 },
+              { "id": "beef", "name": "Smashed Australian Beef", "price": 0 }
+            ] },
+          { "id": "toppings", "name": "Add your toppings", "min": 0, "max": 3,
+            "choices": [
+              { "id": "bacon", "name": "Crispy Bacon", "price": 0 },
+              { "id": "jalapenos", "name": "Jalapeños", "price": 0 },
+              { "id": "onions", "name": "Caramelized Onions", "price": 0 },
+              { "id": "crisps", "name": "Crispy Potato Crisps", "price": 0 },
+              { "id": "dill", "name": "Dill", "price": 0 },
+              { "id": "green-onions", "name": "Green Onions", "price": 0 },
+              { "id": "corn", "name": "Roasted Corn", "price": 0 }
+            ] },
+          { "id": "sauces", "name": "Choose your sauce", "min": 0, "max": 3,
+            "choices": [
+              { "id": "cheddar", "name": "Cheddar", "price": 0 },
+              { "id": "classified", "name": "Classified", "price": 0 },
+              { "id": "bbq", "name": "BBQ", "price": 0 },
+              { "id": "honey-mustard", "name": "Honey Mustard", "price": 0 },
+              { "id": "buffalo", "name": "Buffalo", "price": 0 },
+              { "id": "ranch", "name": "Ranch", "price": 0 }
+            ] }
+        ]
+      },
+      {
+        "id": "poppers",
+        "name": "The Poppers",
+        "desc": "Crispy bites filled with creamy melted cheese and jalapeño, served with our ranch sauce.",
+        "price": 8
+      },
+      {
+        "id": "o-rings",
+        "name": "O Rings",
+        "desc": "Golden onion rings served with our BBQ sauce.",
+        "price": 5
+      }
+    ]
+  },
+  {
+    "id": "burgers",
+    "name": "The Burgers",
+    "items": [
+      {
+        "id": "classified",
+        "name": "The Classified",
+        "desc": "Double Australian smashed patties (180g), layered with double melted cheddar, crispy bacon, onion jam, fresh lettuce, dill pickles, and our signature Classified sauce.",
+        "price": 13
+      },
+      {
+        "id": "swiss-b",
+        "name": "The Swiss B",
+        "desc": "A 120g Australian beef patty topped with melted Emmental, sautéed mushrooms, caramelized onions, crisp lettuce, and our signature Classified sauce.",
+        "price": 13
+      },
+      {
+        "id": "cheeseburger",
+        "name": "The Cheeseburger",
+        "desc": "Australian beef patty (120g) blended with our cheese selection, finished with onion jam, dill pickles, and our signature Classified sauce.",
+        "price": 12
+      },
+      {
+        "id": "classic",
+        "name": "The Classic",
+        "desc": "A 120g Australian beef patty paired with fresh lettuce, tomato, caramelized onions, dill pickles, and our signature Classified sauce.",
+        "price": 10
+      },
+      {
+        "id": "chick",
+        "name": "The Chick",
+        "desc": "A 150g of golden-fried chicken with fresh lettuce, dill pickles, and creamy mayo. Keep it classic, enjoy it with melted cheddar, or have the chicken dipped in BBQ or Buffalo sauce.",
+        "price": 9,
+        "options": [
+          { "id": "cheesy", "name": "Make it cheesy", "min": 0, "max": 1,
+            "choices": [ { "id": "cheddar", "name": "Melted cheddar", "price": 1 } ] },
+          { "id": "dip", "name": "Dip the chicken", "min": 0, "max": 1,
+            "choices": [
+              { "id": "bbq", "name": "Dipped in BBQ", "price": 1 },
+              { "id": "buffalo", "name": "Dipped in Buffalo", "price": 1 }
+            ] }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "addons",
+    "name": "The Add-Ons",
+    "items": [
+      {
+        "id": "sauce",
+        "name": "Extra Sauce",
+        "desc": "Honey Mustard, BBQ, Cheddar, Ranch or House Ketchup.",
+        "price": 1.5,
+        "upsell": true,
+        "options": [
+          { "id": "flavor", "name": "Choose your sauce", "min": 1, "max": 1,
+            "choices": [
+              { "id": "honey-mustard", "name": "Honey Mustard Sauce", "price": 0 },
+              { "id": "bbq", "name": "BBQ Sauce", "price": 0 },
+              { "id": "cheddar", "name": "Cheddar Sauce", "price": 0 },
+              { "id": "ranch", "name": "Ranch Sauce", "price": 0 },
+              { "id": "ketchup", "name": "House Ketchup", "price": 0 }
+            ] }
+        ]
+      },
+      { "id": "soft-drink", "name": "Soft Drink", "desc": "", "price": 2.5, "upsell": true },
+      { "id": "iced-tea", "name": "House Peach Iced Tea", "desc": "", "price": 2.5, "upsell": true },
+      { "id": "water", "name": "Water", "desc": "", "price": 1, "upsell": true }
+    ]
+  }
+]

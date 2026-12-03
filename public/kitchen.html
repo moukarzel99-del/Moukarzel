@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111111">
+  <title>Kitchen — Classified Burger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="kitchen">
+  <form class="login" id="login">
+    <h1>Kitchen</h1>
+    <p class="note">Enter the kitchen PIN to see orders.</p>
+    <p class="error" id="loginError" hidden></p>
+    <label class="field"><span>PIN</span>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" required>
+    </label>
+    <p></p>
+    <button class="btn" type="submit">Open dashboard</button>
+  </form>
+
+  <div id="app" hidden>
+    <header class="k-top">
+      <span class="k-brand">Classified · Kitchen</span>
+      <span class="k-stat">Today: <b id="statCount">0</b> · <b id="statRevenue">$0.00</b></span>
+      <button class="k-btn active" type="button" data-tab="orders">Orders</button>
+      <button class="k-btn" type="button" data-tab="menu">Menu</button>
+      <button class="k-btn" type="button" id="soundBtn">Sound on</button>
+      <button class="k-btn" type="button" id="openBtn"></button>
+    </header>
+    <p class="k-warn" id="waWarn" hidden>WhatsApp number is not set, so customers are not offered the WhatsApp confirmation step. Orders still arrive here.</p>
+    <p class="k-warn" id="netWarn" hidden>Connection lost. Retrying…</p>
+
+    <div id="ordersTab">
+      <div class="board" id="board"></div>
+      <details class="done-list"><summary id="doneSummary">Finished orders</summary><div id="doneRows"></div></details>
+    </div>
+    <div id="menuTab" class="k-menu" hidden></div>
+  </div>
+
+  <script src="/kitchen.js"></script>
+</body>
+</html>
