@@ -49,7 +49,7 @@ openings = [
     dict(id="win-ch1", type="window", rect=R(343, 410, 355, 480), sill=0.9, head=2.2),
     dict(id="win-kitchen", type="window", rect=R(368, 713, 380, 788), sill=1.0, head=2.2),
     dict(id="door-entry", type="door", rect=R(113, 668, 124, 727), sill=0, head=2.15, closed=True, leaf=[P(118.5, 669), P(118.5, 726)]),
-    dict(id="door-salon", type="door", rect=R(145, 850, 200, 855), sill=0, head=2.15, leaf=[P(146, 856), P(146, 883)], leaf2=[P(199, 856), P(199, 883)]),
+    dict(id="door-salon", type="door", rect=R(145, 850, 200, 855), sill=0, head=2.15, leaf=[P(146, 856), P(146, 893)], leaf2=[P(199, 856), P(199, 873)]),
     dict(id="door-kitchen", type="door", rect=R(213, 747, 219, 790), sill=0, head=2.15, leaf=[P(220, 789), P(261, 789)]),
     dict(id="door-wc", type="door", rect=R(177, 567, 182, 600), sill=0, head=2.15, leaf=[P(183, 603), P(215, 603)]),
     dict(id="door-night", type="door", rect=R(131, 537, 172, 542), sill=0, head=2.15, leaf=[P(126, 536), P(126, 496)]),
