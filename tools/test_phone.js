@@ -17,7 +17,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const errors = [];
   for (const [name, dev] of [['portrait', devices['iPhone 13']], ['landscape', devices['iPhone 13 landscape']]]) {
-    const ctx = await browser.newContext({ ...dev, deviceScaleFactor: 1 });
+    const ctx = await browser.newContext({ ...dev, deviceScaleFactor: +(process.env.DSF || 1) });
     const page = await ctx.newPage();
     page.on('console', m => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', e => errors.push(String(e)));
@@ -77,7 +77,9 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     await page.screenshot({ path: `${out}/${name}-walking.png` });
     // look with a second finger while walking
     await touch('touchMove', [[jx, jy - 60], [vp.width * .7, vp.height * .5]]);
+    await page.waitForTimeout(120);
     await touch('touchMove', [[jx, jy - 60], [vp.width * .7 + 40, vp.height * .5]]);
+    await page.waitForTimeout(120);
     const two = await get();
     await touch('touchMove', [[jx, jy - 60]]);
     await page.evaluate(() => { window.__walk.player.yaw = Math.PI / 2; });
@@ -98,11 +100,15 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(Math.abs(wl.x - face) < 0.005, `${name}: pushing into a wall stops exactly at its face (x=${wl.x.toFixed(3)} m, wall face - body radius = ${face.toFixed(3)} m)`);
 
     if (name === 'landscape') {   // tour shots
-      const views = { terrace: [3.8, 2.2, 200], living: [6.6, 7.3, 50], kitchen: [3.0, 5.2, -80], bedroom: [4.0, 8.4, 143], bath: [5.35, 11.0, -100], wc: [6.0, 8.15, 217], bedroom2: [1.0, 12.0, -60], hall: [5.05, 7.0, 180], fromterrace: [3.8, 1.0, 180] };
-      for (const [n, [x, z, yaw]] of Object.entries(views)) {
-        await page.evaluate(([x, z, yaw]) => Object.assign(window.__walk.player, { x, z, yaw: yaw * Math.PI / 180, pitch: -0.12 }), [x, z, yaw]);
-        await page.waitForTimeout(250); await page.screenshot({ path: `${out}/view-${n}.png` });
+      const views = { living: [6.6, 7.3, 50], living2: [1.9, 3.6, -125], kitchen: [3.2, 6.2, -75], terrace: [5.2, 2.6, 110], terrace2: [2.2, 1.6, -100], fromterrace: [3.8, 1.2, 180],
+        hall: [5.05, 7.3, 180], wc: [6.05, 8.2, 200], bedroom: [4.0, 8.5, 143], bedroom2: [1.0, 11.9, -60], bath: [5.45, 10.6, -120], bath2: [6.3, 11.8, 50], wc2: [6.2, 8.9, -70, -0.55], bath3: [5.6, 11.2, 190, -0.5] };
+      await page.evaluate(() => window.__walk.setPixelRatio(1));
+      for (const [n, [x, z, yaw, pitch = -0.1]] of Object.entries(views)) {
+        await page.evaluate(([x, z, yaw, pitch]) => Object.assign(window.__walk.player, { x, z, yaw: yaw * Math.PI / 180, pitch }), [x, z, yaw, pitch]);
+        await page.waitForTimeout(400); await page.screenshot({ path: `${out}/view-${n}.png` });
       }
+      console.log('INFO scene: ' + JSON.stringify(await page.evaluate(() => ({ ...window.__walk.stats, calls: window.__walk.renderer.info.render.calls, tris: window.__walk.renderer.info.render.triangles }))));
+      await page.evaluate(() => { window.__walk.forceRender = true; });
       const fps = await page.evaluate(() => new Promise(r => { let n = 0; const t = performance.now(); (function f() { n++; performance.now() - t < 1000 ? requestAnimationFrame(f) : r(n); })(); }));
       console.log(`INFO software-rendered fps in the test browser: ${fps} (not a phone figure)`);
     }

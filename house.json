@@ -13,7 +13,7 @@
    "yawDeg": 75
   },
   "sun": {
-   "dir": [-0.35, 0.72, -0.6]
+   "dir": [-0.62, 0.34, -0.55]
   }
  },
  "rooms": [
@@ -384,11 +384,13 @@
    "type": "console",
    "rect": [0.533, 6.458, 1.2, 7.592],
    "h": 0.5,
+   "styled": true,
    "solid": true
   },
   {
    "type": "tv",
-   "rect": [0.875, 4.15, 0.975, 5.192]
+   "rect": [0.875, 4.15, 0.975, 5.192],
+   "face": "e"
   },
   {
    "type": "radiator",
@@ -408,21 +410,21 @@
   {
    "type": "rug",
    "rect": [1.592, 4.025, 3.742, 6.858],
-   "round": true,
-   "color": "#d9d2c5"
+   "organic": true,
+   "color": "#e6dfd2"
   },
   {
    "type": "sofa",
    "rect": [1.717, 3.258, 3.3, 4.092],
    "face": "s",
-   "h": 0.42,
+   "style": "curved",
    "solid": true
   },
   {
    "type": "sofa",
    "rect": [1.558, 6.208, 4.158, 7.4],
    "face": "n",
-   "h": 0.42,
+   "style": "curved",
    "solid": true
   },
   {
@@ -462,13 +464,16 @@
   {
    "type": "fridge",
    "rect": [6.633, 3.05, 7.3, 3.8],
+   "face": "w",
    "h": 2.2,
    "solid": true
   },
   {
    "type": "counter",
    "rect": [6.633, 3.8, 7.3, 6.108],
+   "face": "w",
    "h": 0.9,
+   "hood": [6.967, 4.442],
    "solid": true
   },
   {
@@ -483,6 +488,7 @@
    "type": "island",
    "rect": [4.95, 4.092, 5.642, 6.108],
    "h": 0.9,
+   "bowl": [5.258, 5.692],
    "solid": true
   },
   {
@@ -515,6 +521,7 @@
   {
    "type": "vanity",
    "rect": [5.825, 9.175, 6.558, 9.75],
+   "face": "n",
    "h": 0.85,
    "basin": [6.208, 9.442],
    "solid": true
@@ -540,7 +547,7 @@
   {
    "type": "rug",
    "rect": [1.05, 9.4, 3.7, 11.4],
-   "color": "#cfc8bb"
+   "color": "#cdc4b6"
   },
   {
    "type": "bed",
@@ -571,6 +578,7 @@
   {
    "type": "vanity",
    "rect": [5.158, 9.967, 6.325, 10.508],
+   "face": "s",
    "h": 0.85,
    "basin": [5.742, 10.25],
    "solid": true
@@ -585,6 +593,181 @@
    "type": "shower",
    "rect": [6.367, 9.967, 7.3, 12.083],
    "glass": "w"
+  }
+ ],
+ "decor": [
+  {
+   "type": "curtain",
+   "opening": "win-living-1"
+  },
+  {
+   "type": "curtain",
+   "opening": "win-living-2"
+  },
+  {
+   "type": "curtain",
+   "opening": "win-bed-1"
+  },
+  {
+   "type": "curtain",
+   "opening": "win-bed-2"
+  },
+  {
+   "type": "curtain",
+   "opening": "terrace-sliding"
+  },
+  {
+   "type": "floorlamp",
+   "at": [1.367, 7.383],
+   "r": 0.108,
+   "light": true
+  },
+  {
+   "type": "pendant",
+   "at": [5.292, 4.508],
+   "r": 0.117
+  },
+  {
+   "type": "pendant",
+   "at": [5.292, 5.108],
+   "r": 0.117,
+   "light": true
+  },
+  {
+   "type": "pendant",
+   "at": [5.292, 5.708],
+   "r": 0.117
+  },
+  {
+   "type": "plant",
+   "at": [6.392, 3.342],
+   "r": 0.167,
+   "kind": "ficus",
+   "h": 1.9,
+   "solid": true
+  },
+  {
+   "type": "plant",
+   "at": [0.758, 8.983],
+   "r": 0.142,
+   "kind": "ficus",
+   "h": 1.6,
+   "solid": true
+  },
+  {
+   "type": "plant",
+   "at": [7.117, 8.067],
+   "r": 0.083,
+   "kind": "small",
+   "h": 0.5
+  },
+  {
+   "type": "bench",
+   "rect": [1.842, 9.458, 2.908, 9.742],
+   "solid": true
+  },
+  {
+   "type": "rug",
+   "rect": [4.633, 8.067, 5.475, 9.608],
+   "color": "#b9ab98",
+   "runner": true
+  },
+  {
+   "type": "rug",
+   "rect": [4.325, 0.817, 6.117, 1.983],
+   "color": "#b8b0a0",
+   "outdoor": true
+  },
+  {
+   "type": "coffeetable",
+   "at": [5.225, 1.425],
+   "r": 0.25,
+   "h": 0.36,
+   "color": "#d9d2c4"
+  },
+  {
+   "type": "art",
+   "at": [2.825, 7.6],
+   "face": "n",
+   "w": 1.5,
+   "h": 1.0,
+   "y": 1.55,
+   "seed": 3
+  },
+  {
+   "type": "art",
+   "at": [2.375, 11.983],
+   "face": "n",
+   "w": 1.1,
+   "h": 0.8,
+   "y": 1.75,
+   "seed": 7
+  },
+  {
+   "type": "art",
+   "at": [5.05, 9.75],
+   "face": "n",
+   "w": 0.6,
+   "h": 0.8,
+   "y": 1.5,
+   "seed": 11
+  },
+  {
+   "type": "art",
+   "at": [0.517, 10.15],
+   "face": "e",
+   "w": 0.55,
+   "h": 0.75,
+   "y": 1.5,
+   "seed": 5
+  },
+  {
+   "type": "towels",
+   "at": [5.15, 11.742],
+   "face": "e"
+  },
+  {
+   "type": "downlight",
+   "at": [5.05, 8.825],
+   "light": true
+  },
+  {
+   "type": "downlight",
+   "at": [6.325, 8.608],
+   "light": true
+  },
+  {
+   "type": "downlight",
+   "at": [5.742, 11.025],
+   "light": true
+  },
+  {
+   "type": "downlight",
+   "at": [6.825, 11.025]
+  },
+  {
+   "type": "downlight",
+   "at": [2.658, 3.775]
+  },
+  {
+   "type": "downlight",
+   "at": [2.658, 5.775]
+  },
+  {
+   "type": "downlight",
+   "at": [6.158, 6.775]
+  },
+  {
+   "type": "downlight",
+   "at": [6.158, 3.525]
+  },
+  {
+   "type": "downlight",
+   "at": [2.325, 9.108]
+  },
+  {
+   "type": "downlight",
+   "at": [3.825, 10.942]
   }
  ]
 }
