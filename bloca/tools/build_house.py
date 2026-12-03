@@ -17,8 +17,8 @@ walls = [
     ("ext-right-1", 343, 125, 355, 218), ("ext-right-2", 343, 287, 355, 410), ("ext-right-3", 343, 480, 355, 611),
     ("spine-1", 177, 125, 182, 282), ("spine-2", 177, 325, 182, 342), ("spine-3", 177, 385, 182, 567), ("spine-4", 177, 600, 182, 611),
     ("ch-divider", 182, 328, 343, 334),
-    ("mbr-bottom", 17, 258, 128, 263),
-    ("bath-right-1", 118, 302, 124, 363), ("bath-right-2", 118, 397, 124, 542), ("stair-wall", 113, 542, 124, 668),
+    ("mbr-bottom-1", 17, 258, 78, 263), ("mbr-bottom-2", 115, 258, 128, 263),
+    ("bath-right-1", 118, 263, 124, 363), ("bath-right-2", 118, 397, 124, 542), ("stair-wall", 113, 542, 124, 668),
     ("bath-divider", 17, 348, 118, 353), ("bath-bottom", 5, 433, 118, 438),
     ("night-jamb-1", 124, 537, 131, 542), ("night-jamb-2", 172, 537, 177, 542),
     ("ch1-bottom", 182, 537, 343, 542), ("wc-right", 267, 542, 272, 605), ("shaft", 272, 542, 343, 605), ("wc-bottom", 177, 605, 355, 611),
@@ -56,12 +56,11 @@ openings = [
     dict(id="door-ch1", type="door", rect=R(177, 342, 182, 385), sill=0, head=2.15, leaf=[P(183, 336), P(224, 336)]),
     dict(id="door-ch2", type="door", rect=R(177, 282, 182, 325), sill=0, head=2.15, leaf=[P(183, 326), P(224, 326)]),
     dict(id="door-mbr", type="door", rect=R(128, 258, 177, 263), sill=0, head=2.15, leaf=[P(175, 257), P(175, 210)]),
-    dict(id="door-bath1", type="door", rect=R(118, 265, 124, 302), sill=0, head=2.15, leaf=[P(117, 265), P(82, 265)]),
+    dict(id="door-bath1", type="door", rect=R(78, 258, 115, 263), sill=0, head=2.15, leaf=[P(116, 264), P(116, 299)]),
     dict(id="door-bath2", type="door", rect=R(118, 363, 124, 397), sill=0, head=2.15, leaf=[P(117, 355), P(84, 355)]),
     dict(id="door-bonne", type="door", rect=R(383, 896, 415, 902), sill=0, head=2.15, leaf=[P(384, 903), P(384, 933)]),
     dict(id="door-bonne-wc", type="door", rect=R(440, 902, 443, 937), sill=0, head=2.15),
 ]
-walls += [("bath-right-0", 118, 263, 124, 265)]
 parapets = [
     dict(id="bal1-top", rect=R(187, 43, 306, 49), h=0.2, rail=1.1), dict(id="bal1-right", rect=R(300, 49, 306, 115), h=0.2, rail=1.1),
     dict(id="kbal-top", rect=R(380, 795, 420, 800), h=0.2, rail=1.1), dict(id="kbal-right", rect=R(432, 826, 438, 896), h=0.2, rail=1.1),
@@ -120,7 +119,7 @@ furniture = [   # the plan is unfurnished: this layout is a proposal in Unit D's
     F("rug", 40, 62, 150, 186, color="#b8ad9e"),
     F("bed", 19, 76, 128, 172, face="e", solid=True),
     F("nightstand", 19, 50, 45, 74, solid=True), F("nightstand", 19, 174, 45, 198, solid=True),
-    F("wardrobe", 19, 226, 122, 257, face="n", h=2.3, solid=True),
+    F("wardrobe", 19, 226, 72, 257, face="n", h=2.3, solid=True),
     # bathrooms
     F("toilet", 18, 273, 53, 297, face="e", solid=True), F("shower", 18, 307, 62, 347, glass="n"),
     F("vanity", 80, 326, 116, 348, face="n", h=0.85, basin=P(98, 337), solid=True),
@@ -130,7 +129,7 @@ furniture = [   # the plan is unfurnished: this layout is a proposal in Unit D's
     F("rug", 212, 232, 325, 320, color="#b8ad9e"),
     F("bed", 226, 222, 312, 327, face="n", solid=True),
     F("nightstand", 314, 302, 340, 326, solid=True),
-    F("desk", 183, 150, 210, 236, face="e", solid=True), F("diningchair", 208, 180, 234, 206, face="w"),
+    F("desk", 183, 138, 208, 198, face="e", solid=True), F("diningchair", 206, 156, 230, 181, face="w"),
     # bedroom 1 (twin)
     F("bed", 198, 428, 248, 536, face="n", twin=True, solid=True), F("bed", 287, 428, 337, 536, face="n", twin=True, solid=True),
     F("nightstand", 255, 510, 280, 536, solid=True),
@@ -170,7 +169,7 @@ decor = [
     dl(290, 740, 1), dl(290, 660), dl(290, 815), dl(170, 700, 1), dl(170, 790), dl(150, 580),
     dl(150, 400, 1), dl(150, 300), dl(150, 490),
     dl(97, 150), dl(97, 80), dl(97, 220), dl(262, 225, 1), dl(262, 160), dl(262, 435, 1), dl(262, 380), dl(262, 500),
-    dl(70, 305), dl(70, 392), dl(225, 585), dl(395, 942), dl(466, 942),
+    dl(88, 300), dl(70, 392), dl(225, 585), dl(395, 942), dl(466, 942),
     dl(456, 1280), dl(290, 1328), dl(244, 82), dl(406, 848),
 ]
 house = dict(
