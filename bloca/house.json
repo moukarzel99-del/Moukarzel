@@ -1,0 +1,1410 @@
+{
+ "meta": {
+  "units": "metres",
+  "axes": "x = plan right, z = plan down",
+  "source": "plan.jpg",
+  "name": "Bloc A flat",
+  "scalePxPerM": 53.6,
+  "originPx": [5, 40],
+  "wallHeight": 2.7,
+  "size": [10.168, 25.131],
+  "scaleBasis": "printed sizes on the plan: rooms 300 cm wide, bedrooms 380 cm deep, salon 775 cm deep",
+  "start": {
+   "at": [3.358, 12.313],
+   "yawDeg": 172
+  },
+  "sun": {
+   "dir": [0.34, 0.42, 0.84]
+  }
+ },
+ "rooms": [
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "floor": "tile",
+   "rects": [
+    [2.22, 9.366, 3.209, 10.653],
+    [2.22, 10.653, 3.881, 12.817],
+    [2.519, 12.817, 3.881, 15.112]
+   ]
+  },
+  {
+   "id": "salon",
+   "name": "Salon",
+   "floor": "tile",
+   "rects": [
+    [2.519, 15.205, 6.381, 17.705],
+    [2.519, 17.705, 6.623, 22.91]
+   ]
+  },
+  {
+   "id": "sam",
+   "name": "Dining room",
+   "floor": "tile",
+   "rects": [
+    [6.623, 17.705, 9.049, 21.119]
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "floor": "tile",
+   "rects": [
+    [3.993, 10.653, 6.343, 15.112],
+    [6.343, 12.463, 6.772, 15.112],
+    [6.343, 11.381, 6.511, 12.463]
+   ]
+  },
+  {
+   "id": "kbalcon",
+   "name": "Kitchen balcony",
+   "floor": "tile",
+   "outdoor": true,
+   "rects": [
+    [6.996, 14.179, 7.966, 15.97]
+   ]
+  },
+  {
+   "id": "bonne",
+   "name": "Maid's room",
+   "floor": "tile",
+   "rects": [
+    [6.474, 16.082, 8.116, 17.612]
+   ]
+  },
+  {
+   "id": "bonnewc",
+   "name": "Maid's bathroom",
+   "floor": "bathtile",
+   "rects": [
+    [8.172, 16.082, 9.049, 17.612]
+   ]
+  },
+  {
+   "id": "wc",
+   "name": "Guest WC",
+   "floor": "bathtile",
+   "rects": [
+    [3.302, 9.366, 4.888, 10.541]
+   ]
+  },
+  {
+   "id": "corridor",
+   "name": "Corridor",
+   "floor": "tile",
+   "rects": [
+    [2.22, 4.16, 3.209, 9.272]
+   ]
+  },
+  {
+   "id": "mbr",
+   "name": "Master bedroom",
+   "floor": "herringbone",
+   "rects": [
+    [0.224, 0.168, 3.209, 4.067]
+   ]
+  },
+  {
+   "id": "bath1",
+   "name": "Master bathroom",
+   "floor": "bathtile",
+   "rects": [
+    [0.224, 4.16, 2.108, 5.746]
+   ]
+  },
+  {
+   "id": "bath2",
+   "name": "Bathroom",
+   "floor": "bathtile",
+   "rects": [
+    [0.224, 5.84, 2.108, 7.332]
+   ]
+  },
+  {
+   "id": "ch2",
+   "name": "Bedroom 2",
+   "floor": "herringbone",
+   "rects": [
+    [3.302, 1.586, 6.306, 5.373]
+   ]
+  },
+  {
+   "id": "ch1",
+   "name": "Bedroom 1",
+   "floor": "herringbone",
+   "rects": [
+    [3.302, 5.485, 6.306, 9.272]
+   ]
+  },
+  {
+   "id": "balcon1",
+   "name": "Bedroom balcony",
+   "floor": "tile",
+   "outdoor": true,
+   "rects": [
+    [3.396, 0.168, 5.504, 1.418]
+   ]
+  },
+  {
+   "id": "balcon",
+   "name": "Balcony",
+   "floor": "tile",
+   "outdoor": true,
+   "rects": [
+    [6.866, 21.306, 9.981, 24.944],
+    [3.731, 23.134, 6.866, 24.944]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "id": "mbr-top-1",
+   "rect": [0.0, 0.0, 0.746, 0.168]
+  },
+  {
+   "id": "mbr-top-2",
+   "rect": [2.332, 0.0, 3.396, 0.168]
+  },
+  {
+   "id": "party-left",
+   "rect": [0.0, 0.168, 0.224, 7.425]
+  },
+  {
+   "id": "mbr-right-1",
+   "rect": [3.209, 0.168, 3.396, 0.373]
+  },
+  {
+   "id": "mbr-right-2",
+   "rect": [3.209, 1.269, 3.396, 1.586]
+  },
+  {
+   "id": "ch2-top-1",
+   "rect": [3.396, 1.399, 4.011, 1.586]
+  },
+  {
+   "id": "ch2-top-2",
+   "rect": [5.504, 1.399, 6.53, 1.586]
+  },
+  {
+   "id": "ext-right-1",
+   "rect": [6.306, 1.586, 6.53, 3.321]
+  },
+  {
+   "id": "ext-right-2",
+   "rect": [6.306, 4.608, 6.53, 6.903]
+  },
+  {
+   "id": "ext-right-3",
+   "rect": [6.306, 8.209, 6.53, 10.653]
+  },
+  {
+   "id": "spine-1",
+   "rect": [3.209, 1.586, 3.302, 4.515]
+  },
+  {
+   "id": "spine-2",
+   "rect": [3.209, 5.317, 3.302, 5.634]
+  },
+  {
+   "id": "spine-3",
+   "rect": [3.209, 6.437, 3.302, 9.832]
+  },
+  {
+   "id": "spine-4",
+   "rect": [3.209, 10.448, 3.302, 10.653]
+  },
+  {
+   "id": "ch-divider",
+   "rect": [3.302, 5.373, 6.306, 5.485]
+  },
+  {
+   "id": "mbr-bottom",
+   "rect": [0.224, 4.067, 2.295, 4.16]
+  },
+  {
+   "id": "bath-right-1",
+   "rect": [2.108, 4.888, 2.22, 6.026]
+  },
+  {
+   "id": "bath-right-2",
+   "rect": [2.108, 6.66, 2.22, 9.366]
+  },
+  {
+   "id": "stair-wall",
+   "rect": [2.015, 9.366, 2.22, 11.716]
+  },
+  {
+   "id": "bath-divider",
+   "rect": [0.224, 5.746, 2.108, 5.84]
+  },
+  {
+   "id": "bath-bottom",
+   "rect": [0.0, 7.332, 2.108, 7.425]
+  },
+  {
+   "id": "night-jamb-1",
+   "rect": [2.22, 9.272, 2.351, 9.366]
+  },
+  {
+   "id": "night-jamb-2",
+   "rect": [3.116, 9.272, 3.209, 9.366]
+  },
+  {
+   "id": "ch1-bottom",
+   "rect": [3.302, 9.272, 6.306, 9.366]
+  },
+  {
+   "id": "wc-right",
+   "rect": [4.888, 9.366, 4.981, 10.541]
+  },
+  {
+   "id": "shaft",
+   "rect": [4.981, 9.366, 6.306, 10.541]
+  },
+  {
+   "id": "wc-bottom",
+   "rect": [3.209, 10.541, 6.53, 10.653]
+  },
+  {
+   "id": "kitchen-right-1",
+   "rect": [6.772, 12.463, 6.996, 12.556]
+  },
+  {
+   "id": "kitchen-right-2",
+   "rect": [6.772, 13.955, 6.996, 14.179]
+  },
+  {
+   "id": "kitchen-right-3",
+   "rect": [6.772, 15.056, 6.996, 15.205]
+  },
+  {
+   "id": "kitchen-left-1",
+   "rect": [3.881, 10.653, 3.993, 13.19]
+  },
+  {
+   "id": "kitchen-left-2",
+   "rect": [3.881, 13.993, 3.993, 15.205]
+  },
+  {
+   "id": "kitchen-bottom",
+   "rect": [3.638, 15.112, 6.381, 15.205]
+  },
+  {
+   "id": "duct",
+   "rect": [6.381, 15.112, 6.996, 15.989]
+  },
+  {
+   "id": "entry-jamb",
+   "rect": [2.015, 12.817, 2.519, 13.004]
+  },
+  {
+   "id": "lift-right",
+   "rect": [2.332, 13.004, 2.519, 15.205]
+  },
+  {
+   "id": "salon-top-left",
+   "rect": [2.519, 15.112, 2.612, 15.205]
+  },
+  {
+   "id": "salon-left",
+   "rect": [2.388, 15.205, 2.519, 23.134]
+  },
+  {
+   "id": "salon-pillar",
+   "rect": [6.623, 22.724, 6.996, 23.134]
+  },
+  {
+   "id": "salon-balcony-wall",
+   "rect": [6.623, 21.119, 6.866, 22.724]
+  },
+  {
+   "id": "sam-bottom-1",
+   "rect": [6.866, 21.119, 6.959, 21.306]
+  },
+  {
+   "id": "sam-bottom-2",
+   "rect": [8.806, 21.119, 9.235, 21.362]
+  },
+  {
+   "id": "sam-right",
+   "rect": [9.049, 17.705, 9.235, 21.119]
+  },
+  {
+   "id": "bonne-left",
+   "rect": [6.381, 15.989, 6.474, 17.705]
+  },
+  {
+   "id": "bonne-bottom",
+   "rect": [6.474, 17.612, 9.235, 17.705]
+  },
+  {
+   "id": "bonne-top-1",
+   "rect": [6.474, 15.97, 7.052, 16.082]
+  },
+  {
+   "id": "bonne-top-2",
+   "rect": [7.649, 15.97, 9.235, 16.082]
+  },
+  {
+   "id": "bonne-partition",
+   "rect": [8.116, 16.735, 8.172, 17.612]
+  },
+  {
+   "id": "bonne-right",
+   "rect": [9.049, 16.082, 9.235, 17.612]
+  },
+  {
+   "id": "bath-right-0",
+   "rect": [2.108, 4.16, 2.22, 4.198]
+  }
+ ],
+ "slants": [
+  {
+   "id": "kitchen-slant",
+   "a": [6.39, 10.597],
+   "b": [6.884, 12.5],
+   "t": 0.224
+  },
+  {
+   "id": "kbalcon-chamfer",
+   "a": [7.743, 14.132],
+   "b": [8.022, 14.664],
+   "t": 0.093,
+   "h": 0.2,
+   "rail": 1.1
+  }
+ ],
+ "openings": [
+  {
+   "id": "salon-sliding",
+   "type": "sliding",
+   "rect": [2.519, 22.91, 6.623, 23.06],
+   "sill": 0,
+   "head": 2.4,
+   "panels": [
+    {
+     "span": [2.519, 4.16],
+     "open": false
+    },
+    {
+     "span": [4.16, 5.112],
+     "open": true
+    },
+    {
+     "span": [5.112, 6.063],
+     "open": true
+    },
+    {
+     "span": [6.063, 6.623],
+     "open": false
+    }
+   ]
+  },
+  {
+   "id": "sam-sliding",
+   "type": "sliding",
+   "rect": [6.959, 21.119, 8.806, 21.306],
+   "sill": 0,
+   "head": 2.4,
+   "panels": [
+    {
+     "span": [6.959, 7.892],
+     "open": true
+    },
+    {
+     "span": [7.892, 8.806],
+     "open": false
+    }
+   ]
+  },
+  {
+   "id": "ch2-sliding",
+   "type": "sliding",
+   "rect": [4.011, 1.418, 5.504, 1.567],
+   "sill": 0,
+   "head": 2.3,
+   "panels": [
+    {
+     "span": [4.011, 4.757],
+     "open": false
+    },
+    {
+     "span": [4.757, 5.504],
+     "open": true
+    }
+   ]
+  },
+  {
+   "id": "mbr-balcony-door",
+   "type": "sliding",
+   "rect": [3.209, 0.373, 3.396, 1.269],
+   "sill": 0,
+   "head": 2.3,
+   "out": "e",
+   "panels": [
+    {
+     "span": [0.373, 1.269],
+     "open": true
+    }
+   ]
+  },
+  {
+   "id": "kitchen-balcony-door",
+   "type": "sliding",
+   "rect": [6.772, 14.179, 6.996, 15.056],
+   "sill": 0,
+   "head": 2.3,
+   "out": "e",
+   "panels": [
+    {
+     "span": [14.179, 15.056],
+     "open": true
+    }
+   ]
+  },
+  {
+   "id": "win-mbr",
+   "type": "window",
+   "rect": [0.746, 0.0, 2.332, 0.168],
+   "sill": 0.9,
+   "head": 2.2
+  },
+  {
+   "id": "win-ch2",
+   "type": "window",
+   "rect": [6.306, 3.321, 6.53, 4.608],
+   "sill": 0.9,
+   "head": 2.2
+  },
+  {
+   "id": "win-ch1",
+   "type": "window",
+   "rect": [6.306, 6.903, 6.53, 8.209],
+   "sill": 0.9,
+   "head": 2.2
+  },
+  {
+   "id": "win-kitchen",
+   "type": "window",
+   "rect": [6.772, 12.556, 6.996, 13.955],
+   "sill": 1.0,
+   "head": 2.2
+  },
+  {
+   "id": "door-entry",
+   "type": "door",
+   "rect": [2.015, 11.716, 2.22, 12.817],
+   "sill": 0,
+   "head": 2.15,
+   "closed": true,
+   "leaf": [
+    [2.118, 11.735],
+    [2.118, 12.799]
+   ]
+  },
+  {
+   "id": "door-salon",
+   "type": "door",
+   "rect": [2.612, 15.112, 3.638, 15.205],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [2.631, 15.224],
+    [2.631, 15.728]
+   ],
+   "leaf2": [
+    [3.619, 15.224],
+    [3.619, 15.728]
+   ]
+  },
+  {
+   "id": "door-kitchen",
+   "type": "door",
+   "rect": [3.881, 13.19, 3.993, 13.993],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [4.011, 13.974],
+    [4.776, 13.974]
+   ]
+  },
+  {
+   "id": "door-wc",
+   "type": "door",
+   "rect": [3.209, 9.832, 3.302, 10.448],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [3.321, 10.504],
+    [3.918, 10.504]
+   ]
+  },
+  {
+   "id": "door-night",
+   "type": "door",
+   "rect": [2.351, 9.272, 3.116, 9.366],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [2.257, 9.254],
+    [2.257, 8.507]
+   ]
+  },
+  {
+   "id": "door-ch1",
+   "type": "door",
+   "rect": [3.209, 5.634, 3.302, 6.437],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [3.321, 5.522],
+    [4.086, 5.522]
+   ]
+  },
+  {
+   "id": "door-ch2",
+   "type": "door",
+   "rect": [3.209, 4.515, 3.302, 5.317],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [3.321, 5.336],
+    [4.086, 5.336]
+   ]
+  },
+  {
+   "id": "door-mbr",
+   "type": "door",
+   "rect": [2.295, 4.067, 3.209, 4.16],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [3.172, 4.049],
+    [3.172, 3.172]
+   ]
+  },
+  {
+   "id": "door-bath1",
+   "type": "door",
+   "rect": [2.108, 4.198, 2.22, 4.888],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [2.09, 4.198],
+    [1.437, 4.198]
+   ]
+  },
+  {
+   "id": "door-bath2",
+   "type": "door",
+   "rect": [2.108, 6.026, 2.22, 6.66],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [2.09, 5.877],
+    [1.474, 5.877]
+   ]
+  },
+  {
+   "id": "door-bonne",
+   "type": "door",
+   "rect": [7.052, 15.97, 7.649, 16.082],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [7.071, 16.101],
+    [7.071, 16.66]
+   ]
+  },
+  {
+   "id": "door-bonne-wc",
+   "type": "door",
+   "rect": [8.116, 16.082, 8.172, 16.735],
+   "sill": 0,
+   "head": 2.15
+  }
+ ],
+ "parapets": [
+  {
+   "id": "bal1-top",
+   "rect": [3.396, 0.056, 5.616, 0.168],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal1-right",
+   "rect": [5.504, 0.168, 5.616, 1.399],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "kbal-top",
+   "rect": [6.996, 14.086, 7.743, 14.179],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "kbal-right",
+   "rect": [7.966, 14.664, 8.078, 15.97],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal-left",
+   "rect": [3.545, 23.134, 3.731, 25.131],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal-bottom",
+   "rect": [3.731, 24.944, 9.981, 25.131],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal-right",
+   "rect": [9.981, 21.978, 10.168, 25.131],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal-planter",
+   "rect": [9.888, 21.213, 10.168, 21.978],
+   "h": 1.1
+  },
+  {
+   "id": "bal-top-right",
+   "rect": [9.235, 21.213, 9.888, 21.325],
+   "h": 0.2,
+   "rail": 1.1
+  },
+  {
+   "id": "bal-salon-edge",
+   "rect": [2.519, 23.06, 3.545, 23.134],
+   "h": 0.2
+  }
+ ],
+ "furniture": [
+  {
+   "type": "rug",
+   "rect": [3.563, 18.843, 5.914, 21.642],
+   "color": "#b3a898"
+  },
+  {
+   "type": "sideboard",
+   "rect": [2.537, 16.138, 2.929, 18.19],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "sectional",
+   "rect": [2.537, 18.806, 3.433, 21.567],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "sectional",
+   "rect": [2.537, 21.567, 4.795, 22.463],
+   "face": "n",
+   "chaise": true,
+   "solid": true
+  },
+  {
+   "type": "blocktable",
+   "rect": [4.16, 19.627, 4.832, 20.821],
+   "solid": true
+  },
+  {
+   "type": "leatherchair",
+   "rect": [5.504, 19.254, 6.101, 19.869],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "type": "leatherchair",
+   "rect": [5.504, 20.299, 6.101, 20.914],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "type": "lamptable",
+   "at": [6.213, 22.351],
+   "r": 0.187,
+   "solid": true
+  },
+  {
+   "type": "plant",
+   "at": [6.063, 15.56],
+   "r": 0.187,
+   "kind": "olive",
+   "h": 1.8,
+   "solid": true
+  },
+  {
+   "type": "diningtable",
+   "rect": [7.407, 18.47, 8.302, 20.299],
+   "solid": true
+  },
+  {
+   "type": "diningchair",
+   "rect": [6.959, 18.601, 7.444, 19.049],
+   "face": "e"
+  },
+  {
+   "type": "diningchair",
+   "rect": [6.959, 19.16, 7.444, 19.608],
+   "face": "e"
+  },
+  {
+   "type": "diningchair",
+   "rect": [6.959, 19.72, 7.444, 20.168],
+   "face": "e"
+  },
+  {
+   "type": "diningchair",
+   "rect": [8.265, 18.601, 8.75, 19.049],
+   "face": "w"
+  },
+  {
+   "type": "diningchair",
+   "rect": [8.265, 19.16, 8.75, 19.608],
+   "face": "w"
+  },
+  {
+   "type": "diningchair",
+   "rect": [8.265, 19.72, 8.75, 20.168],
+   "face": "w"
+  },
+  {
+   "type": "diningchair",
+   "rect": [7.631, 18.022, 8.078, 18.507],
+   "face": "s"
+  },
+  {
+   "type": "diningchair",
+   "rect": [7.631, 20.261, 8.078, 20.746],
+   "face": "n"
+  },
+  {
+   "type": "cabinets",
+   "rect": [3.993, 10.653, 4.59, 13.022],
+   "face": "e",
+   "upper": true,
+   "solid": true
+  },
+  {
+   "type": "cabinets",
+   "rect": [4.59, 10.653, 5.578, 11.25],
+   "face": "s",
+   "upper": true,
+   "solid": true
+  },
+  {
+   "type": "fridge",
+   "rect": [5.578, 10.653, 6.306, 11.381],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "type": "hob",
+   "rect": [4.049, 11.791, 4.534, 12.425]
+  },
+  {
+   "type": "sink",
+   "rect": [4.72, 10.709, 5.429, 11.213]
+  },
+  {
+   "type": "island",
+   "rect": [5.224, 12.127, 5.914, 13.899],
+   "face": "e",
+   "h": 0.92,
+   "solid": true
+  },
+  {
+   "type": "plant",
+   "at": [3.638, 10.896],
+   "r": 0.168,
+   "kind": "olive",
+   "h": 1.6,
+   "solid": true
+  },
+  {
+   "type": "vanity",
+   "rect": [3.396, 9.384, 4.03, 9.813],
+   "face": "s",
+   "h": 0.85,
+   "basin": [3.713, 9.59],
+   "solid": true
+  },
+  {
+   "type": "toilet",
+   "rect": [4.31, 9.384, 4.757, 10.037],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "type": "rug",
+   "rect": [0.653, 0.41, 2.705, 2.724],
+   "color": "#b8ad9e"
+  },
+  {
+   "type": "bed",
+   "rect": [0.261, 0.672, 2.295, 2.463],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "nightstand",
+   "rect": [0.261, 0.187, 0.746, 0.634],
+   "solid": true
+  },
+  {
+   "type": "nightstand",
+   "rect": [0.261, 2.5, 0.746, 2.948],
+   "solid": true
+  },
+  {
+   "type": "wardrobe",
+   "rect": [0.261, 3.47, 2.183, 4.049],
+   "face": "n",
+   "h": 2.3,
+   "solid": true
+  },
+  {
+   "type": "toilet",
+   "rect": [0.243, 4.347, 0.896, 4.795],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "shower",
+   "rect": [0.243, 4.981, 1.063, 5.728],
+   "glass": "n"
+  },
+  {
+   "type": "vanity",
+   "rect": [1.399, 5.336, 2.071, 5.746],
+   "face": "n",
+   "h": 0.85,
+   "basin": [1.735, 5.541],
+   "solid": true
+  },
+  {
+   "type": "toilet",
+   "rect": [0.243, 6.007, 0.896, 6.455],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "shower",
+   "rect": [0.243, 6.604, 1.063, 7.313],
+   "glass": "n"
+  },
+  {
+   "type": "vanity",
+   "rect": [1.399, 6.922, 2.071, 7.332],
+   "face": "n",
+   "h": 0.85,
+   "basin": [1.735, 7.127],
+   "solid": true
+  },
+  {
+   "type": "rug",
+   "rect": [3.862, 3.582, 5.97, 5.224],
+   "color": "#b8ad9e"
+  },
+  {
+   "type": "bed",
+   "rect": [4.123, 3.396, 5.728, 5.354],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "type": "nightstand",
+   "rect": [5.765, 4.888, 6.25, 5.336],
+   "solid": true
+  },
+  {
+   "type": "desk",
+   "rect": [3.321, 2.052, 3.825, 3.657],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "diningchair",
+   "rect": [3.787, 2.612, 4.272, 3.097],
+   "face": "w"
+  },
+  {
+   "type": "bed",
+   "rect": [3.601, 7.239, 4.534, 9.254],
+   "face": "n",
+   "twin": true,
+   "solid": true
+  },
+  {
+   "type": "bed",
+   "rect": [5.261, 7.239, 6.194, 9.254],
+   "face": "n",
+   "twin": true,
+   "solid": true
+  },
+  {
+   "type": "nightstand",
+   "rect": [4.664, 8.769, 5.131, 9.254],
+   "solid": true
+  },
+  {
+   "type": "desk",
+   "rect": [4.571, 5.504, 6.175, 5.989],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "type": "diningchair",
+   "rect": [5.149, 5.951, 5.597, 6.437],
+   "face": "n"
+  },
+  {
+   "type": "bed",
+   "rect": [6.493, 16.903, 8.078, 17.593],
+   "face": "e",
+   "twin": true,
+   "solid": true
+  },
+  {
+   "type": "vanity",
+   "rect": [8.638, 16.157, 9.03, 16.754],
+   "face": "w",
+   "h": 0.85,
+   "basin": [8.843, 16.455],
+   "solid": true
+  },
+  {
+   "type": "toilet",
+   "rect": [8.396, 17.015, 8.825, 17.593],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "type": "wickersofa",
+   "rect": [8.004, 21.455, 9.459, 22.127],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "type": "wickerchair",
+   "rect": [7.22, 22.799, 7.817, 23.396],
+   "face": "e",
+   "solid": true
+  },
+  {
+   "type": "wickerchair",
+   "rect": [9.272, 22.799, 9.869, 23.396],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "type": "slattable",
+   "rect": [8.116, 22.799, 8.974, 23.321],
+   "solid": true
+  },
+  {
+   "type": "plant",
+   "at": [9.646, 24.59],
+   "r": 0.205,
+   "kind": "olive",
+   "h": 1.9,
+   "solid": true
+  },
+  {
+   "type": "bistrotable",
+   "at": [5.317, 23.918],
+   "r": 0.168,
+   "solid": true
+  },
+  {
+   "type": "boxwood",
+   "at": [4.011, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [4.459, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [4.907, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [5.354, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [5.802, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [6.25, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [6.698, 24.757],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [4.496, 0.336],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [4.907, 0.336],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [5.317, 0.336],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [7.817, 15.746],
+   "r": 0.149
+  },
+  {
+   "type": "boxwood",
+   "at": [7.817, 15.336],
+   "r": 0.149
+  }
+ ],
+ "decor": [
+  {
+   "type": "curtain",
+   "at": [2.705, 22.78],
+   "w": 0.45,
+   "alongX": true
+  },
+  {
+   "type": "curtain",
+   "at": [6.455, 22.78],
+   "w": 0.4,
+   "alongX": true
+  },
+  {
+   "type": "curtain",
+   "at": [8.918, 21.007],
+   "w": 0.3,
+   "alongX": true
+  },
+  {
+   "type": "curtain",
+   "at": [0.653, 0.28],
+   "w": 0.4,
+   "alongX": true
+  },
+  {
+   "type": "curtain",
+   "at": [2.444, 0.28],
+   "w": 0.4,
+   "alongX": true
+  },
+  {
+   "type": "curtain",
+   "at": [6.194, 3.134],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "type": "curtain",
+   "at": [6.194, 4.795],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "type": "curtain",
+   "at": [6.194, 6.716],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "type": "curtain",
+   "at": [6.194, 8.396],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "type": "art",
+   "at": [2.519, 20.187],
+   "face": "e",
+   "w": 1.7,
+   "h": 1.0,
+   "y": 1.6,
+   "kind": "plaster"
+  },
+  {
+   "type": "art",
+   "at": [2.519, 17.164],
+   "face": "e",
+   "w": 1.1,
+   "h": 0.8,
+   "y": 1.65,
+   "kind": "landscape",
+   "seed": 3
+  },
+  {
+   "type": "art",
+   "at": [9.049, 19.403],
+   "face": "w",
+   "w": 1.4,
+   "h": 0.9,
+   "y": 1.55,
+   "kind": "plaster"
+  },
+  {
+   "type": "art",
+   "at": [3.881, 11.94],
+   "face": "w",
+   "w": 1.0,
+   "h": 0.8,
+   "y": 1.6,
+   "kind": "landscape",
+   "seed": 5
+  },
+  {
+   "type": "art",
+   "at": [0.224, 1.567],
+   "face": "e",
+   "w": 1.3,
+   "h": 0.7,
+   "y": 1.75,
+   "kind": "plaster"
+  },
+  {
+   "type": "art",
+   "at": [4.049, 9.272],
+   "face": "n",
+   "w": 0.8,
+   "h": 0.65,
+   "y": 1.7,
+   "kind": "landscape",
+   "seed": 2
+  },
+  {
+   "type": "art",
+   "at": [5.728, 9.272],
+   "face": "n",
+   "w": 0.8,
+   "h": 0.65,
+   "y": 1.7,
+   "kind": "landscape",
+   "seed": 4
+  },
+  {
+   "type": "art",
+   "at": [4.925, 5.373],
+   "face": "n",
+   "w": 1.1,
+   "h": 0.7,
+   "y": 1.75,
+   "kind": "landscape",
+   "seed": 7
+  },
+  {
+   "type": "art",
+   "at": [2.22, 6.716],
+   "face": "e",
+   "w": 0.7,
+   "h": 0.9,
+   "y": 1.55,
+   "kind": "landscape",
+   "seed": 9
+  },
+  {
+   "type": "downlight",
+   "at": [4.478, 20.243],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [4.478, 16.418],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [4.478, 18.284],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [3.265, 21.922],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [5.69, 21.922],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [5.504, 16.418],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [3.265, 16.418],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [7.854, 19.384],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [7.854, 18.284],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [7.854, 20.522],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [5.317, 13.06],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [5.317, 11.567],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [5.317, 14.459],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [3.078, 12.313],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [3.078, 13.993],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [2.705, 10.075],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [2.705, 6.716],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [2.705, 4.851],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [2.705, 8.396],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [1.716, 2.052],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [1.716, 0.746],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [1.716, 3.358],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [4.795, 3.451],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [4.795, 2.239],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [4.795, 7.369],
+   "light": 1
+  },
+  {
+   "type": "downlight",
+   "at": [4.795, 6.343],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [4.795, 8.582],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [1.213, 4.944],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [1.213, 6.567],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [4.104, 10.168],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [7.276, 16.828],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [8.601, 16.828],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [8.414, 23.134],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [5.317, 24.03],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [4.459, 0.784],
+   "light": 0
+  },
+  {
+   "type": "downlight",
+   "at": [7.481, 15.075],
+   "light": 0
+  }
+ ]
+}
