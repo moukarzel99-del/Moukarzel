@@ -109,7 +109,9 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
       ok(up1.y > 1.2 && Math.abs(up2.y - 3.3) < 1e-6, `landscape: joystick climbs the stairs (${up1.y.toFixed(2)} m at the landing, ${up2.y.toFixed(2)} m at the top)`);
       const O = [4.3, .7], views = { entry: [2.47, .75, 180], living: [4.0, 3.8, 60], living2: [.5, .8, -150], sofa: [2.3, 3.0, 150, -.3], dining: [2.3, .7, -120, -.2], kitchen: [3.9, .6, -165, -.25], wc: [4.95, 4.62, -130, -.25], stairfoot: [5.53, 3.9, 0, .25],
         terrace: [-.9, 3.0, -90], garden: [-3.0, 8.0, -40, .05], gardentable: [-1.9, 4.6, 20, -.15], lounge: [.2, 9.9, -20, -.1], jacuzzi: [2.4, 10.2, -105, -.25], house: [-3.4, 10.3, -35, .25], backin: [3.45, 7.2, 0],
-        hall: [2.57, 1.5, -90, -.05, 1], stairtop: [2.6, .45, -100, -.3, 1], bath1: [1.5, 1.7, 40, -.25, 1], bath1door: [2.3, 3.4, 20, -.05, 1], bed1: [3.4, 2.6, 125, -.1, 1], bed1b: [.5, 2.9, -160, -.1, 1], bed1c: [2.3, 4.3, 40, -.1, 1], bed2: [4.5, 2.4, -110, -.1, 1], bed2b: [7.2, 5.2, 60, -.1, 1], bed2c: [5.3, 3.8, -90, -.1, 1], bath2: [4.3, 3.9, 110, -.25, 1], bath2b: [3.4, 4.45, -150, -.3, 1] };
+        hall: [2.8, .75, 0, -.05, 1], hall2: [2.8, .3, 180, -.05, 1], stairtop: [2.75, .45, -100, -.3, 1], bed1pass: [1.95, .5, 180, -.05, 1], bath1: [1.3, .95, 120, -.2, 1], bath1b: [1.0, 1.15, -20, -.2, 1], bath1c: [1.25, .8, 160, -.3, 1],
+        bed1: [1.95, 2.6, 160, -.1, 1], bed1b: [.4, 3.0, -160, -.1, 1], bed1c: [2.0, 4.6, 40, -.1, 1], bed2pass: [2.78, 1.4, 180, -.05, 1], bath2: [3.55, 1.85, -60, -.2, 1], bath2b: [3.9, 1.95, 150, -.3, 1], bath2c: [3.6, 2.0, 0, -.25, 1],
+        bed2: [2.8, 3.1, -110, -.1, 1], bed2b: [5.6, 2.5, 150, -.1, 1], bed2c: [3.4, 5.2, -60, -.1, 1] };
       await page.evaluate(() => window.__walk.setPixelRatio(1));
       for (const [n, [x, z, yaw, pitch = -0.1, lv = 0]] of Object.entries(views)) {
         await page.evaluate(([x, z, yaw, pitch, y]) => Object.assign(window.__walk.player, { x, z, y, yaw: yaw * Math.PI / 180, pitch }), [x + O[0], z + O[1], yaw, pitch, lv * 3.3]);
