@@ -1,0 +1,1301 @@
+{
+ "meta": {
+  "units": "metres",
+  "axes": "x = plan right, z = plan down",
+  "name": "Faqra 7955, Duplex A (Habitat plan B1)",
+  "source": [
+   "plan-level0.png",
+   "plan-level1.png"
+  ],
+  "scalePxPerM": 86.614,
+  "originPx": [25.6, 27.4],
+  "wallHeight": 2.7,
+  "levelHeight": 3.3,
+  "grow": 0.1,
+  "groundY": -0.3,
+  "size": [12.23, 11.8],
+  "scaleBasis": "sheets A-102 / A-103 at 1:50 with their printed dimensions",
+  "start": {
+   "at": [6.77, 1.45],
+   "yawDeg": 180
+  },
+  "sun": {
+   "dir": [-0.62, 0.5, 0.6]
+  }
+ },
+ "rooms": [
+  {
+   "lv": 0,
+   "id": "living",
+   "name": "Living room",
+   "floor": "oak",
+   "rects": [
+    [4.3, 0.7, 7.25, 1.7],
+    [4.3, 1.7, 8.2, 6.25],
+    [8.2, 3.8, 8.71, 6.25],
+    [8.71, 3.8, 10.33, 5.0]
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "kitchen",
+   "name": "Kitchen",
+   "floor": "oak",
+   "rects": [
+    [8.2, 1.7, 9.23, 3.8]
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "wc",
+   "name": "Guest WC",
+   "floor": "bathtile",
+   "rects": [
+    [8.81, 5.1, 10.33, 6.25]
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "deck",
+   "name": "Terrace",
+   "floor": "deck",
+   "sky": true,
+   "rects": [
+    [2.7, 0.4, 4.1, 6.55],
+    [2.7, 6.55, 10.63, 11.6]
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "garden",
+   "name": "Garden",
+   "floor": "lawn",
+   "sky": true,
+   "rects": [
+    [0.4, 0.4, 2.7, 11.6]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "sas",
+   "name": "Hall",
+   "floor": "oak",
+   "rects": [
+    [6.4, 0.7, 7.35, 2.6],
+    [7.35, 1.7, 9.23, 2.6]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "bath1",
+   "name": "Bathroom 1",
+   "floor": "bathtile",
+   "rects": [
+    [4.3, 0.7, 6.2, 2.6]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "bed1",
+   "name": "Master bedroom 1",
+   "floor": "oak",
+   "rects": [
+    [4.3, 2.74, 7.15, 6.25],
+    [7.15, 2.74, 8.2, 3.96]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "bath2",
+   "name": "Bathroom 2",
+   "floor": "bathtile",
+   "rects": [
+    [7.27, 4.07, 8.8, 6.25]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "bed2",
+   "name": "Master bedroom 2",
+   "floor": "oak",
+   "rects": [
+    [8.37, 2.74, 10.43, 3.96],
+    [8.92, 3.96, 11.93, 6.25],
+    [10.43, 2.43, 11.93, 3.96]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "stairwell",
+   "name": "Stairs",
+   "nofloor": true,
+   "rects": [
+    [7.35, 0.7, 10.33, 1.6],
+    [9.33, 1.6, 10.33, 2.67]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "id": "n-1",
+   "lv": 0,
+   "rect": [4.1, 0.4, 6.35, 0.7]
+  },
+  {
+   "id": "n-2",
+   "lv": 0,
+   "rect": [7.2, 0.4, 10.63, 0.7]
+  },
+  {
+   "id": "e",
+   "lv": 0,
+   "rect": [10.33, 0.7, 10.63, 6.55]
+  },
+  {
+   "id": "s-1",
+   "lv": 0,
+   "rect": [4.1, 6.25, 5.48, 6.55]
+  },
+  {
+   "id": "s-2",
+   "lv": 0,
+   "rect": [5.94, 6.25, 7.33, 6.55]
+  },
+  {
+   "id": "s-3",
+   "lv": 0,
+   "rect": [8.2, 6.25, 9.5, 6.55]
+  },
+  {
+   "id": "s-4",
+   "lv": 0,
+   "rect": [9.9, 6.25, 10.33, 6.55]
+  },
+  {
+   "id": "w-1",
+   "lv": 0,
+   "rect": [4.1, 0.7, 4.3, 1.3]
+  },
+  {
+   "id": "w-2",
+   "lv": 0,
+   "rect": [4.1, 5.6, 4.3, 6.25]
+  },
+  {
+   "id": "shaft",
+   "lv": 0,
+   "rect": [4.3, 0.7, 5.25, 1.2]
+  },
+  {
+   "id": "fireplace",
+   "lv": 0,
+   "rect": [6.3, 5.75, 7.1, 6.25]
+  },
+  {
+   "id": "understair-end",
+   "lv": 0,
+   "rect": [7.25, 0.7, 7.35, 1.6]
+  },
+  {
+   "id": "understair",
+   "lv": 0,
+   "rect": [7.25, 1.6, 9.33, 1.7]
+  },
+  {
+   "id": "kitchen-stair",
+   "lv": 0,
+   "rect": [9.23, 1.7, 9.33, 3.8]
+  },
+  {
+   "id": "wc-w",
+   "lv": 0,
+   "rect": [8.71, 5.0, 8.81, 6.25]
+  },
+  {
+   "id": "wc-n1",
+   "lv": 0,
+   "rect": [8.81, 5.0, 8.9, 5.1]
+  },
+  {
+   "id": "wc-n2",
+   "lv": 0,
+   "rect": [9.6, 5.0, 10.33, 5.1]
+  },
+  {
+   "id": "mass-ramp",
+   "lv": 0,
+   "rect": [10.63, 0.4, 12.23, 6.55]
+  },
+  {
+   "id": "mass-lobby",
+   "lv": 0,
+   "rect": [4.1, -3.6, 12.23, 0.4]
+  },
+  {
+   "id": "n-1",
+   "lv": 1,
+   "rect": [4.1, 0.4, 6.5, 0.7]
+  },
+  {
+   "id": "n-2",
+   "lv": 1,
+   "rect": [7.2, 0.4, 10.33, 0.7]
+  },
+  {
+   "id": "ne-block",
+   "lv": 1,
+   "rect": [10.33, 0.4, 12.23, 2.43]
+  },
+  {
+   "id": "e",
+   "lv": 1,
+   "rect": [11.93, 2.43, 12.23, 6.55]
+  },
+  {
+   "id": "stair-e",
+   "lv": 1,
+   "rect": [10.33, 2.43, 10.43, 2.7]
+  },
+  {
+   "id": "s-1",
+   "lv": 1,
+   "rect": [4.1, 6.25, 7.5, 6.55]
+  },
+  {
+   "id": "s-2",
+   "lv": 1,
+   "rect": [8.2, 6.25, 9.46, 6.55]
+  },
+  {
+   "id": "s-3",
+   "lv": 1,
+   "rect": [9.92, 6.25, 11.0, 6.55]
+  },
+  {
+   "id": "s-4",
+   "lv": 1,
+   "rect": [11.6, 6.25, 11.93, 6.55]
+  },
+  {
+   "id": "w-1",
+   "lv": 1,
+   "rect": [4.1, 0.7, 4.3, 1.0]
+  },
+  {
+   "id": "w-2",
+   "lv": 1,
+   "rect": [4.1, 1.5, 4.3, 3.2]
+  },
+  {
+   "id": "w-3",
+   "lv": 1,
+   "rect": [4.1, 5.4, 4.3, 6.25]
+  },
+  {
+   "id": "shaft",
+   "lv": 1,
+   "rect": [4.3, 0.7, 5.0, 1.0]
+  },
+  {
+   "id": "bath1-e1",
+   "lv": 1,
+   "rect": [6.2, 0.7, 6.4, 1.55]
+  },
+  {
+   "id": "bath1-e2",
+   "lv": 1,
+   "rect": [6.2, 2.3, 6.4, 2.6]
+  },
+  {
+   "id": "hall-s1",
+   "lv": 1,
+   "rect": [4.3, 2.6, 7.35, 2.74]
+  },
+  {
+   "id": "hall-s2",
+   "lv": 1,
+   "rect": [8.15, 2.6, 8.4, 2.74]
+  },
+  {
+   "id": "hall-s3",
+   "lv": 1,
+   "rect": [9.2, 2.6, 9.33, 2.74]
+  },
+  {
+   "id": "stair-s",
+   "lv": 1,
+   "rect": [7.35, 1.6, 9.33, 1.7]
+  },
+  {
+   "id": "stair-w",
+   "lv": 1,
+   "rect": [9.23, 1.7, 9.33, 2.6]
+  },
+  {
+   "id": "divider",
+   "lv": 1,
+   "rect": [8.2, 2.74, 8.37, 3.96]
+  },
+  {
+   "id": "bath2-n",
+   "lv": 1,
+   "rect": [7.15, 3.96, 8.92, 4.07]
+  },
+  {
+   "id": "bath2-w",
+   "lv": 1,
+   "rect": [7.15, 4.07, 7.27, 6.25]
+  },
+  {
+   "id": "bath2-e1",
+   "lv": 1,
+   "rect": [8.8, 4.07, 8.92, 4.2]
+  },
+  {
+   "id": "bath2-e2",
+   "lv": 1,
+   "rect": [8.8, 4.95, 8.92, 6.25]
+  },
+  {
+   "id": "mass-lobby",
+   "lv": 1,
+   "rect": [4.1, -3.6, 12.23, 0.4]
+  }
+ ],
+ "slants": [],
+ "openings": [
+  {
+   "lv": 0,
+   "id": "entry",
+   "type": "door",
+   "rect": [6.35, 0.4, 7.2, 0.7],
+   "sill": 0,
+   "head": 2.2,
+   "closed": true,
+   "leaf": [
+    [6.37, 0.58],
+    [7.18, 0.58]
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "W-A-B1-01",
+   "type": "sliding",
+   "rect": [4.1, 1.3, 4.3, 5.6],
+   "sill": 0,
+   "head": 2.5,
+   "out": "w",
+   "panels": [
+    {
+     "span": [1.3, 2.73],
+     "open": false
+    },
+    {
+     "span": [2.73, 4.17],
+     "open": true
+    },
+    {
+     "span": [4.17, 5.6],
+     "open": false
+    }
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "W-A-B1-02",
+   "type": "window",
+   "rect": [5.48, 6.25, 5.94, 6.55],
+   "sill": 0.05,
+   "head": 2.5
+  },
+  {
+   "lv": 0,
+   "id": "W-A-B1-03",
+   "type": "sliding",
+   "rect": [7.33, 6.25, 8.2, 6.55],
+   "sill": 0,
+   "head": 2.3,
+   "out": "s",
+   "panels": [
+    {
+     "span": [7.33, 8.2],
+     "open": true
+    }
+   ]
+  },
+  {
+   "lv": 0,
+   "id": "W-A-B1-04",
+   "type": "window",
+   "rect": [9.5, 6.25, 9.9, 6.55],
+   "sill": 1.4,
+   "head": 2.2
+  },
+  {
+   "lv": 0,
+   "id": "door-wc",
+   "type": "door",
+   "rect": [8.9, 5.0, 9.6, 5.1],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [8.92, 5.1],
+    [8.92, 5.8]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "entry-gf",
+   "type": "door",
+   "rect": [6.5, 0.4, 7.2, 0.7],
+   "sill": 0,
+   "head": 2.2,
+   "closed": true,
+   "leaf": [
+    [6.52, 0.58],
+    [7.18, 0.58]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "W-A-GF-01",
+   "type": "window",
+   "rect": [4.1, 1.0, 4.3, 1.5],
+   "sill": 1.3,
+   "head": 2.2
+  },
+  {
+   "lv": 1,
+   "id": "W-A-GF-02",
+   "type": "window",
+   "rect": [4.1, 3.2, 4.3, 5.4],
+   "sill": 0.45,
+   "head": 2.4
+  },
+  {
+   "lv": 1,
+   "id": "W-A-GF-04",
+   "type": "window",
+   "rect": [7.5, 6.25, 8.2, 6.55],
+   "sill": 1.3,
+   "head": 2.2
+  },
+  {
+   "lv": 1,
+   "id": "W-A-GF-05",
+   "type": "window",
+   "rect": [9.46, 6.25, 9.92, 6.55],
+   "sill": 0.45,
+   "head": 2.4
+  },
+  {
+   "lv": 1,
+   "id": "W-C-GF-01",
+   "type": "window",
+   "rect": [11.0, 6.25, 11.6, 6.55],
+   "sill": 0.45,
+   "head": 2.4
+  },
+  {
+   "lv": 1,
+   "id": "W-A-GF-06",
+   "type": "window",
+   "rect": [9.33, 2.67, 10.33, 2.73],
+   "sill": 0.06,
+   "head": 2.3
+  },
+  {
+   "lv": 1,
+   "id": "door-bath1",
+   "type": "door",
+   "rect": [6.2, 1.55, 6.4, 2.3],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [6.42, 1.56],
+    [6.42, 0.82]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "door-bed1",
+   "type": "door",
+   "rect": [7.35, 2.6, 8.15, 2.74],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [8.17, 2.75],
+    [8.17, 3.53]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "door-bed2",
+   "type": "door",
+   "rect": [8.4, 2.6, 9.2, 2.74],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [8.4, 2.75],
+    [8.4, 3.53]
+   ]
+  },
+  {
+   "lv": 1,
+   "id": "door-bath2",
+   "type": "door",
+   "rect": [8.8, 4.2, 8.92, 4.95],
+   "sill": 0,
+   "head": 2.15,
+   "leaf": [
+    [8.78, 4.94],
+    [8.78, 5.67]
+   ]
+  }
+ ],
+ "parapets": [
+  {
+   "lv": 0,
+   "id": "bound-w",
+   "rect": [0.2, 0.2, 0.4, 11.8],
+   "h": 1.5
+  },
+  {
+   "lv": 0,
+   "id": "bound-s",
+   "rect": [0.4, 11.6, 10.63, 11.8],
+   "h": 1.5
+  },
+  {
+   "lv": 0,
+   "id": "bound-e",
+   "rect": [10.63, 6.55, 10.83, 11.8],
+   "h": 1.5
+  },
+  {
+   "lv": 0,
+   "id": "bound-n",
+   "rect": [0.4, 0.2, 4.1, 0.4],
+   "h": 1.5
+  },
+  {
+   "lv": 0,
+   "id": "lawn-kerb",
+   "rect": [2.58, 0.4, 2.7, 9.55],
+   "h": 0.12
+  }
+ ],
+ "stairs": [
+  {
+   "id": "flight-1",
+   "rect": [9.33, 1.6, 10.33, 3.8],
+   "axis": "z",
+   "low": 3.8,
+   "high": 1.6,
+   "y0": 0,
+   "y1": 1.563,
+   "treads": 8
+  },
+  {
+   "id": "landing",
+   "rect": [9.33, 0.7, 10.33, 1.6],
+   "y0": 1.563,
+   "y1": 1.563
+  },
+  {
+   "id": "flight-2",
+   "rect": [7.35, 0.7, 9.33, 1.6],
+   "axis": "x",
+   "low": 9.33,
+   "high": 7.35,
+   "y0": 1.563,
+   "y1": 3.3,
+   "treads": 9
+  }
+ ],
+ "furniture": [
+  {
+   "lv": 0,
+   "type": "rug",
+   "rect": [4.55, 1.8, 6.9, 4.45],
+   "color": "#cfc4b2"
+  },
+  {
+   "lv": 0,
+   "type": "curvesofa",
+   "rect": [4.5, 4.7, 7.25, 5.7],
+   "face": "n",
+   "end": "r",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "blocktable",
+   "rect": [5.5, 2.15, 6.3, 3.05],
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "blocktable",
+   "rect": [5.5, 3.07, 6.3, 3.97],
+   "solid": true,
+   "plain": true
+  },
+  {
+   "lv": 0,
+   "type": "pouf",
+   "at": [5.02, 1.65],
+   "r": 0.23,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "pouf",
+   "at": [4.75, 2.12],
+   "r": 0.22,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "pouf",
+   "at": [5.22, 2.2],
+   "r": 0.2,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "pouf",
+   "at": [4.8, 2.63],
+   "r": 0.23,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "pouf",
+   "at": [4.72, 4.32],
+   "r": 0.22,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "sideboard",
+   "rect": [5.28, 0.72, 6.3, 1.12],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "ovaltable",
+   "rect": [7.3, 2.25, 8.05, 4.05],
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [6.68, 2.3, 7.28, 2.9],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [6.68, 2.85, 7.28, 3.45],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [6.68, 3.4, 7.28, 4.0],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [8.02, 2.3, 8.62, 2.9],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [8.02, 2.85, 8.62, 3.45],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [8.02, 3.4, 8.62, 4.0],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "fridge",
+   "rect": [8.63, 1.7, 9.23, 2.32],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "cabinets",
+   "rect": [8.63, 2.32, 9.23, 3.8],
+   "face": "w",
+   "upper": true,
+   "mat": "walnut",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "hob",
+   "rect": [8.7, 2.48, 9.16, 3.0],
+   "face": "w"
+  },
+  {
+   "lv": 0,
+   "type": "sink",
+   "rect": [8.68, 3.12, 9.2, 3.7],
+   "face": "w"
+  },
+  {
+   "lv": 0,
+   "type": "wardrobe",
+   "rect": [8.4, 5.0, 8.71, 6.1],
+   "face": "w",
+   "h": 2.2,
+   "mat": "walnut",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "vanity",
+   "rect": [9.05, 5.85, 9.75, 6.25],
+   "face": "n",
+   "h": 0.85,
+   "basin": [9.4, 6.04],
+   "mat": "walnut",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "toilet",
+   "rect": [9.8, 5.25, 10.33, 5.65],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "diningtable",
+   "rect": [1.05, 1.6, 1.9, 3.8],
+   "mat": "travertine",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [0.5, 1.7, 1.1, 2.3],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [0.5, 2.4, 1.1, 3.0],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [0.5, 3.1, 1.1, 3.7],
+   "face": "e",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [1.85, 1.7, 2.45, 2.3],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [1.85, 2.4, 2.45, 3.0],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "leatherchair",
+   "rect": [1.85, 3.1, 2.45, 3.7],
+   "face": "w",
+   "mat": "creamCloth"
+  },
+  {
+   "lv": 0,
+   "type": "wickersofa",
+   "rect": [3.0, 8.7, 4.95, 9.5],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "ovaltable",
+   "rect": [3.4, 7.65, 4.55, 8.2],
+   "low": true,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "lounger",
+   "rect": [5.6, 6.9, 6.35, 8.7],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "lounger",
+   "rect": [6.75, 6.9, 7.5, 8.7],
+   "face": "s",
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [6.55, 9.6],
+   "r": 0.42,
+   "solid": true,
+   "big": true
+  },
+  {
+   "lv": 0,
+   "type": "jacuzzi",
+   "rect": [7.8, 8.8, 9.9, 11.1],
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 5.0],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 6.2],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 7.4],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 8.6],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 9.8],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "boxwood",
+   "at": [0.75, 11.0],
+   "r": 0.3,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "plant",
+   "at": [10.2, 7.0],
+   "r": 0.26,
+   "kind": "olive",
+   "h": 2.2,
+   "solid": true
+  },
+  {
+   "lv": 0,
+   "type": "plant",
+   "at": [3.1, 11.15],
+   "r": 0.26,
+   "kind": "olive",
+   "h": 2.0,
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "vanity",
+   "rect": [5.05, 0.7, 6.15, 1.15],
+   "face": "s",
+   "h": 0.85,
+   "basin": [5.6, 0.92],
+   "mat": "walnut",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "shower",
+   "rect": [4.3, 1.6, 5.2, 2.6],
+   "glass": "e"
+  },
+  {
+   "lv": 1,
+   "type": "toilet",
+   "rect": [5.45, 2.07, 5.85, 2.6],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "rug",
+   "rect": [4.5, 3.7, 6.9, 6.0],
+   "color": "#d8cfbf"
+  },
+  {
+   "lv": 1,
+   "type": "bed",
+   "rect": [4.85, 4.15, 6.5, 6.25],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "nightstand",
+   "rect": [4.35, 5.75, 4.8, 6.2],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "nightstand",
+   "rect": [6.55, 5.75, 7.0, 6.2],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "wardrobe",
+   "rect": [4.3, 2.74, 6.05, 3.34],
+   "face": "s",
+   "h": 2.3,
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "shower",
+   "rect": [7.27, 4.07, 8.2, 5.0],
+   "glass": "s"
+  },
+  {
+   "lv": 1,
+   "type": "vanity",
+   "rect": [7.27, 5.2, 7.7, 6.2],
+   "face": "e",
+   "h": 0.85,
+   "basin": [7.49, 5.7],
+   "mat": "walnut",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "toilet",
+   "rect": [8.05, 5.72, 8.45, 6.25],
+   "face": "n",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "rug",
+   "rect": [9.4, 3.6, 11.7, 6.0],
+   "color": "#d8cfbf"
+  },
+  {
+   "lv": 1,
+   "type": "bed",
+   "rect": [9.85, 3.95, 11.93, 5.6],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "nightstand",
+   "rect": [11.48, 3.42, 11.9, 3.84],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "nightstand",
+   "rect": [11.48, 5.72, 11.9, 6.14],
+   "face": "w",
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "wardrobe",
+   "rect": [8.92, 5.05, 9.42, 6.25],
+   "face": "e",
+   "h": 2.3,
+   "solid": true
+  },
+  {
+   "lv": 1,
+   "type": "wardrobe",
+   "rect": [10.43, 2.43, 11.93, 3.03],
+   "face": "s",
+   "h": 2.3,
+   "solid": true
+  }
+ ],
+ "decor": [
+  {
+   "lv": 0,
+   "type": "curtain",
+   "at": [4.39, 1.06],
+   "w": 0.45,
+   "alongX": false
+  },
+  {
+   "lv": 0,
+   "type": "curtain",
+   "at": [4.39, 5.9],
+   "w": 0.5,
+   "alongX": false
+  },
+  {
+   "lv": 1,
+   "type": "curtain",
+   "at": [4.39, 3.0],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "lv": 1,
+   "type": "curtain",
+   "at": [4.39, 5.6],
+   "w": 0.35,
+   "alongX": false
+  },
+  {
+   "lv": 1,
+   "type": "curtain",
+   "at": [9.25, 6.16],
+   "w": 0.3,
+   "alongX": true
+  },
+  {
+   "lv": 1,
+   "type": "curtain",
+   "at": [10.8, 6.16],
+   "w": 0.3,
+   "alongX": true
+  },
+  {
+   "lv": 1,
+   "type": "curtain",
+   "at": [11.75, 6.16],
+   "w": 0.25,
+   "alongX": true
+  },
+  {
+   "lv": 0,
+   "type": "art",
+   "at": [8.2, 1.7],
+   "face": "s",
+   "w": 1.3,
+   "h": 0.8,
+   "y": 1.6,
+   "kind": "landscape",
+   "seed": 3
+  },
+  {
+   "lv": 0,
+   "type": "art",
+   "at": [6.7, 5.75],
+   "face": "n",
+   "w": 0.6,
+   "h": 0.8,
+   "y": 1.6,
+   "kind": "landscape",
+   "seed": 5
+  },
+  {
+   "lv": 1,
+   "type": "art",
+   "at": [7.2, 1.7],
+   "face": "e",
+   "w": 0.6,
+   "h": 0.8,
+   "y": 1.55,
+   "kind": "landscape",
+   "seed": 7
+  },
+  {
+   "lv": 1,
+   "type": "art",
+   "at": [5.65, 6.25],
+   "face": "n",
+   "w": 1.3,
+   "h": 0.6,
+   "y": 1.85,
+   "kind": "plaster",
+   "seed": 1
+  },
+  {
+   "lv": 1,
+   "type": "art",
+   "at": [11.93, 4.77],
+   "face": "w",
+   "w": 1.3,
+   "h": 0.6,
+   "y": 1.85,
+   "kind": "plaster",
+   "seed": 1
+  },
+  {
+   "lv": 1,
+   "type": "art",
+   "at": [7.6, 3.96],
+   "face": "n",
+   "w": 0.7,
+   "h": 0.6,
+   "y": 1.6,
+   "kind": "landscape",
+   "seed": 2
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [5.8, 3.1],
+   "light": 1
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [5.8, 5.2],
+   "light": 1
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [7.7, 3.1],
+   "light": 0
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [7.7, 5.2],
+   "light": 0
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [5.8, 1.3],
+   "light": 0
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [8.2, 4.3],
+   "light": 0
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [8.5, 3.0],
+   "light": 1
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [9.6, 5.7],
+   "light": 1
+  },
+  {
+   "lv": 0,
+   "type": "downlight",
+   "at": [9.83, 4.3],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [9.83, 1.15],
+   "light": 1
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [6.87, 1.6],
+   "light": 1
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [8.3, 2.15],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [5.25, 1.7],
+   "light": 1
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [8.2, 5.2],
+   "light": 1
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [5.7, 3.8],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [5.7, 5.1],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [7.7, 3.35],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [10.5, 4.8],
+   "light": 1
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [9.5, 3.35],
+   "light": 0
+  },
+  {
+   "lv": 1,
+   "type": "downlight",
+   "at": [11.2, 3.6],
+   "light": 0
+  }
+ ]
+}
