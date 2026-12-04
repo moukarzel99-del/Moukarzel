@@ -163,7 +163,7 @@ decor = [
     dict(type="art", at=P(222, 537), face="n", w=0.8, h=0.65, y=1.7, kind="landscape", seed=2),
     dict(type="art", at=P(312, 537), face="n", w=0.8, h=0.65, y=1.7, kind="landscape", seed=4),
     dict(type="art", at=P(269, 328), face="n", w=1.1, h=0.7, y=1.75, kind="landscape", seed=7),
-    dict(type="art", at=P(124, 400), face="e", w=0.7, h=0.9, y=1.55, kind="landscape", seed=9),
+    dict(type="art", at=P(124, 322), face="e", w=0.7, h=0.9, y=1.55, kind="landscape", seed=9),
     dl(245, 1125, 1), dl(245, 920, 1), dl(245, 1020), dl(180, 1215), dl(310, 1215), dl(300, 920), dl(180, 920),
     dl(426, 1079, 1), dl(426, 1020), dl(426, 1140),
     dl(290, 740, 1), dl(290, 660), dl(290, 815), dl(170, 700, 1), dl(170, 790), dl(150, 580),
