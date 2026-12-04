@@ -30,8 +30,8 @@ walls = [
     W(1, "s-1", -.2, 5.55, 3.2, 5.85), W(1, "s-2", 3.9, 5.55, 5.16, 5.85), W(1, "s-3", 5.62, 5.55, 6.7, 5.85), W(1, "s-4", 7.3, 5.55, 7.63, 5.85),
     W(1, "w-1", -.2, 0, 0, .3), W(1, "w-2", -.2, .8, 0, 2.5), W(1, "w-3", -.2, 4.7, 0, 5.55),
     W(1, "shaft", 0, 0, .7, .3),
-    W(1, "bath1-e1", 1.9, 0, 2.1, .85), W(1, "bath1-e2", 1.9, 1.6, 2.1, 1.9),
-    W(1, "hall-s1", 0, 1.9, 3.05, 2.04), W(1, "hall-s2", 3.85, 1.9, 4.1, 2.04), W(1, "hall-s3", 4.9, 1.9, 5.03, 2.04),
+    W(1, "bath1-e", 1.9, 0, 2.1, 1.9),
+    W(1, "hall-s0", 0, 1.9, 1.1, 2.04), W(1, "hall-s1", 1.85, 1.9, 3.05, 2.04), W(1, "hall-s2", 3.85, 1.9, 4.1, 2.04), W(1, "hall-s3", 4.9, 1.9, 5.03, 2.04),
     W(1, "stair-s", 3.05, .9, 5.03, 1.0), W(1, "stair-w", 4.93, 1.0, 5.03, 1.9),
     W(1, "divider", 3.9, 2.04, 4.07, 3.26), W(1, "bath2-n", 2.85, 3.26, 4.62, 3.37), W(1, "bath2-w", 2.85, 3.37, 2.97, 5.55),
     W(1, "bath2-e1", 4.5, 3.37, 4.62, 3.5), W(1, "bath2-e2", 4.5, 4.25, 4.62, 5.55),
@@ -55,7 +55,7 @@ openings = [
     dict(lv=1, id="W-A-GF-05", type="window", rect=R(5.16, 5.55, 5.62, 5.85), sill=.45, head=2.4),
     dict(lv=1, id="W-C-GF-01", type="window", rect=R(6.7, 5.55, 7.3, 5.85), sill=.45, head=2.4),
     dict(lv=1, id="W-A-GF-06", type="window", rect=R(5.03, 1.97, 6.03, 2.03), sill=.06, head=2.3),      # glazed screen onto the stair
-    dict(lv=1, id="door-bath1", type="door", rect=R(1.9, .85, 2.1, 1.6), sill=0, head=2.15, leaf=[P(2.12, .86), P(2.12, .12)]),
+    dict(lv=1, id="door-bath1", type="door", rect=R(1.1, 1.9, 1.85, 2.04), sill=0, head=2.15, leaf=[P(1.87, 1.89), P(1.87, 1.15)]),
     dict(lv=1, id="door-bed1", type="door", rect=R(3.05, 1.9, 3.85, 2.04), sill=0, head=2.15, leaf=[P(3.87, 2.05), P(3.87, 2.83)]),
     dict(lv=1, id="door-bed2", type="door", rect=R(4.1, 1.9, 4.9, 2.04), sill=0, head=2.15, leaf=[P(4.1, 2.05), P(4.1, 2.83)]),
     dict(lv=1, id="door-bath2", type="door", rect=R(4.5, 3.5, 4.62, 4.25), sill=0, head=2.15, leaf=[P(4.48, 4.24), P(4.48, 4.97)]),
@@ -117,13 +117,13 @@ furniture = [
     *[C(0, "boxwood", -3.55, z, .3, solid=True) for z in (4.3, 5.5, 6.7, 7.9, 9.1, 10.3)],
     C(0, "plant", 5.9, 6.3, .26, kind="olive", h=2.2, solid=True), C(0, "plant", -1.2, 10.45, .26, kind="olive", h=2.0, solid=True),
     # ---- bathroom 1
-    F(1, "vanity", .75, 0, 1.85, .45, face="s", h=.85, basin=P(1.3, .22), mat="walnut", solid=True),
-    F(1, "shower", 0, .9, .9, 1.9, glass="e"), F(1, "toilet", 1.15, 1.37, 1.55, 1.9, face="n", solid=True),
+    F(1, "vanity", .95, 0, 1.85, .45, face="s", h=.85, basin=P(1.4, .22), mat="walnut", solid=True),
+    F(1, "shower", 0, .3, .9, 1.25, glass="e"), F(1, "toilet", 0, 1.38, .55, 1.78, face="e", solid=True),
     # ---- master bedroom 1 (bed against the south wall, wardrobe under the bathroom wall)
     F(1, "rug", .2, 3.0, 2.6, 5.3, color="#d8cfbf"),
     F(1, "bed", .55, 3.45, 2.2, 5.55, face="n", solid=True),
     F(1, "nightstand", .05, 5.05, .5, 5.5, face="n", solid=True), F(1, "nightstand", 2.25, 5.05, 2.7, 5.5, face="n", solid=True),
-    F(1, "wardrobe", 0, 2.04, 1.75, 2.64, face="s", h=2.3, solid=True),
+    F(1, "wardrobe", 0, 2.04, 1.05, 2.64, face="s", h=2.3, solid=True),
     # ---- bathroom 2
     F(1, "shower", 2.97, 3.37, 3.9, 4.3, glass="s"), F(1, "vanity", 2.97, 4.5, 3.4, 5.5, face="e", h=.85, basin=P(3.19, 5.0), mat="walnut", solid=True),
     F(1, "toilet", 3.75, 5.02, 4.15, 5.55, face="n", solid=True),

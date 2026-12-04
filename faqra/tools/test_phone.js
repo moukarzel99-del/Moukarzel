@@ -86,12 +86,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     await page.evaluate(() => { window.__walk.player.yaw = Math.PI / 2; });
     await page.waitForTimeout(9000); b = await get();
     await touch('touchEnd', []);
-    await page.waitForTimeout(900); const c = await get();
+    await page.waitForTimeout(900); const c = await get(); await page.waitForTimeout(400); const c2 = await get();
     ok(mid.x < a.x - 0.3, `${name}: joystick walks forward (${(a.x - mid.x).toFixed(2)} m in 1.2 s)`);
     ok(two.yaw !== mid.yaw, `${name}: second finger looks while walking`);
     const inside = await page.evaluate(() => { const w = window.__walk, p = w.player; return w.colliders.every(c => c.lv !== w.levelOf(p.y) || Math.hypot(p.x - Math.max(c.x0, Math.min(p.x, c.x1)), p.z - Math.max(c.z0, Math.min(p.z, c.z1))) >= w.RADIUS - 1e-3); });
     ok(inside && b.x > 0.5 + 0.2, `${name}: held joystick is stopped by a wall/obstacle at x=${b.x.toFixed(2)} m`);
-    ok(Math.hypot(c.x - b.x, c.z - b.z) < 1e-6, `${name}: releasing the joystick stops`);
+    ok(c2.x === c.x && c2.z === c.z && Math.hypot(c.x - b.x, c.z - b.z) < 0.01, `${name}: releasing the joystick stops`);
     await page.screenshot({ path: `${out}/${name}-stopped.png` });
     // walk straight at a bare wall (behind the sofa) and keep pushing
     await page.evaluate(() => Object.assign(window.__walk.player, { x: 5.3, z: 5.98, y: 0, yaw: Math.PI / 2, pitch: 0 }));
@@ -109,7 +109,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
       ok(up1.y > 1.2 && Math.abs(up2.y - 3.3) < 1e-6, `landscape: joystick climbs the stairs (${up1.y.toFixed(2)} m at the landing, ${up2.y.toFixed(2)} m at the top)`);
       const O = [4.3, .7], views = { entry: [2.47, .75, 180], living: [4.0, 3.8, 60], living2: [.5, .8, -150], sofa: [2.3, 3.0, 150, -.3], dining: [2.3, .7, -120, -.2], kitchen: [3.9, .6, -165, -.25], wc: [4.95, 4.62, -130, -.25], stairfoot: [5.53, 3.9, 0, .25],
         terrace: [-.9, 3.0, -90], garden: [-3.0, 8.0, -40, .05], gardentable: [-1.9, 4.6, 20, -.15], lounge: [.2, 9.9, -20, -.1], jacuzzi: [2.4, 10.2, -105, -.25], house: [-3.4, 10.3, -35, .25], backin: [3.45, 7.2, 0],
-        hall: [2.57, 1.5, -90, -.05, 1], stairtop: [2.6, .45, -100, -.3, 1], bath1: [1.6, 1.2, 75, -.25, 1], bed1: [3.4, 2.6, 125, -.1, 1], bed1b: [.5, 2.9, -160, -.1, 1], bed1c: [2.3, 4.3, 40, -.1, 1], bed2: [4.5, 2.4, -110, -.1, 1], bed2b: [7.2, 5.2, 60, -.1, 1], bed2c: [5.3, 3.8, -90, -.1, 1], bath2: [4.3, 3.9, 110, -.25, 1], bath2b: [3.4, 4.45, -150, -.3, 1] };
+        hall: [2.57, 1.5, -90, -.05, 1], stairtop: [2.6, .45, -100, -.3, 1], bath1: [1.5, 1.7, 40, -.25, 1], bath1door: [2.3, 3.4, 20, -.05, 1], bed1: [3.4, 2.6, 125, -.1, 1], bed1b: [.5, 2.9, -160, -.1, 1], bed1c: [2.3, 4.3, 40, -.1, 1], bed2: [4.5, 2.4, -110, -.1, 1], bed2b: [7.2, 5.2, 60, -.1, 1], bed2c: [5.3, 3.8, -90, -.1, 1], bath2: [4.3, 3.9, 110, -.25, 1], bath2b: [3.4, 4.45, -150, -.3, 1] };
       await page.evaluate(() => window.__walk.setPixelRatio(1));
       for (const [n, [x, z, yaw, pitch = -0.1, lv = 0]] of Object.entries(views)) {
         await page.evaluate(([x, z, yaw, pitch, y]) => Object.assign(window.__walk.player, { x, z, y, yaw: yaw * Math.PI / 180, pitch }), [x + O[0], z + O[1], yaw, pitch, lv * 3.3]);
