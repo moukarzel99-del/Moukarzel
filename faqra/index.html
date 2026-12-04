@@ -40,7 +40,7 @@ import * as THREE from './vendor/three.module.min.js';
 const $ = id => document.getElementById(id);
 let house;
 try {
-  house = await (await fetch('./house.json')).json();
+  house = await (await fetch('./house.json?v=' + Date.now(), { cache: 'no-store' })).json();
 } catch (e) {
   $('msg').textContent = 'Could not load house.json.\nOpen this page through a web server (http://…), not as a local file.';
   throw e;
