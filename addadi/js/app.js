@@ -10,6 +10,11 @@ import * as calc from './calc.js';
 // the address the app is opened from.
 const APP_URL = '';
 
+// Shown inside another page, as in a preview frame? Then the address is not
+// one to share, and the host page decides how links to other sites open.
+const EMBEDDED = window.self !== window.top;
+const NEW_TAB = EMBEDDED ? {} : { target: '_blank', rel: 'noopener' };
+
 const TABS = ['check', 'history', 'tariffs', 'rights'];
 const TAB_ICONS = { check: 'gauge', history: 'receipt', tariffs: 'chart', rights: 'shield' };
 const QUICK_AMPS = [5, 10, 15, 20];
@@ -76,8 +81,7 @@ function showToast(text) {
 
 function appUrl() {
   if (APP_URL) return APP_URL;
-  // Inside a preview frame the address is not one other people can open.
-  if (window.self !== window.top) return '';
+  if (EMBEDDED) return '';
   if (!/^https?:$/.test(window.location.protocol)) return '';
   return window.location.origin + window.location.pathname;
 }
@@ -452,7 +456,7 @@ function fieldMonth(tariff) {
           { class: 'help is-strong', id: 'stale-note' },
           t('field.stale', { month: month(calc.latestTariff(state.data).month) }),
           ' ',
-          h('a', { href: state.data.ministryUrl, target: '_blank', rel: 'noopener' }, t('field.staleLink'), icon('external')),
+          h('a', { href: state.data.ministryUrl, ...NEW_TAB }, t('field.staleLink'), icon('external')),
         )
       : null,
   );
@@ -855,7 +859,7 @@ function renderReceipt(d) {
     h(
       'p',
       { class: 'help' },
-      h('a', { href: d.tariff.source.url, target: '_blank', rel: 'noopener', id: 'receipt-source' }, t('receipt.source', { month: month(d.tariff.month) }), icon('external')),
+      h('a', { href: d.tariff.source.url, ...NEW_TAB, id: 'receipt-source' }, t('receipt.source', { month: month(d.tariff.month) }), icon('external')),
     ),
   );
 }
@@ -912,7 +916,7 @@ function renderActions(d) {
       icon('bookmark'),
       exists ? t('action.update', { month: month(d.tariff.month) }) : t('action.save'),
     ),
-    h('a', { class: 'btn btn-quiet', id: 'btn-whatsapp', href: waLink(message), target: '_blank', rel: 'noopener' }, icon('bubble'), t('action.whatsapp')),
+    h('a', { class: 'btn btn-quiet', id: 'btn-whatsapp', href: waLink(message), ...NEW_TAB }, icon('bubble'), t('action.whatsapp')),
     h('button', { class: 'btn btn-quiet', id: 'btn-copy', type: 'button', onClick: () => copyText(message) }, icon('copy'), t('action.copy')),
     h(
       'button',
@@ -944,7 +948,7 @@ function renderOperator(d) {
     h(
       'div',
       { class: 'actions actions-stack' },
-      h('a', { class: 'btn btn-primary', id: 'btn-operator-send', href: waLink(message), target: '_blank', rel: 'noopener' }, icon('bubble'), t('operator.send')),
+      h('a', { class: 'btn btn-primary', id: 'btn-operator-send', href: waLink(message), ...NEW_TAB }, icon('bubble'), t('operator.send')),
       h('button', { class: 'btn btn-quiet', id: 'btn-operator-copy', type: 'button', onClick: () => copyText(message) }, icon('copy'), t('operator.copy')),
     ),
   );
@@ -1502,7 +1506,7 @@ function renderTariffs() {
                   'th',
                   { scope: 'row' },
                   month(m.month),
-                  h('a', { class: 'cell-source', href: m.source.url, target: '_blank', rel: 'noopener' }, m.source[state.lang] || m.source.ar, icon('external')),
+                  h('a', { class: 'cell-source', href: m.source.url, ...NEW_TAB }, m.source[state.lang] || m.source.ar, icon('external')),
                 ),
                 h('td', { class: 'col-num' }, ltr(fmt(m.kwhCity))),
                 h('td', { class: 'col-num' }, ltr(fmt(m.kwhExtended))),
@@ -1518,7 +1522,7 @@ function renderTariffs() {
       { class: 'help foot' },
       t('tariffs.updated', { date: dateLabel(state.data.updatedOn, state.lang) }),
       ' · ',
-      h('a', { href: state.data.ministryUrl, target: '_blank', rel: 'noopener' }, t('tariffs.ministry'), icon('external')),
+      h('a', { href: state.data.ministryUrl, ...NEW_TAB }, t('tariffs.ministry'), icon('external')),
     ),
   );
 }
@@ -1529,7 +1533,7 @@ function renderRights() {
   const { complaints, invoiceSource, rulesSource } = state.data;
   const latest = calc.latestTariff(state.data);
   const example = calc.officialBill(latest, { amps: 10, kwh: 100, area: 'city' });
-  const out = (href, label) => h('a', { href, target: '_blank', rel: 'noopener' }, label, icon('external'));
+  const out = (href, label) => h('a', { href, ...NEW_TAB }, label, icon('external'));
   const source = () => h('p', { class: 'help' }, out(rulesSource.url, t('rights.source', { month: month(rulesSource.month) })));
 
   return h(
@@ -1644,10 +1648,12 @@ function start() {
 
   loadData();
 
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {
-      // Offline use is a bonus; the app works without it.
-    });
+  // Offline use is a bonus; the app works without it. Some embedded views
+  // refuse even the question, hence the try.
+  try {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  } catch (_) {
+    // Not available here.
   }
 }
 
