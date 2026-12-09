@@ -42,3 +42,7 @@ Any host that runs a Node.js server and offers a persistent disk works (for exam
 ## Not in version 1
 
 Online card payment, delivery zones with automatic fees, the WhatsApp Business API (automatic messages), item photos, menu editing from the dashboard, loyalty and promo codes.
+
+## Also in this repository
+
+`addadi/` is a separate project: Addadi (عدّادي), a generator bill checker for households in Lebanon. See `addadi/README.md`.

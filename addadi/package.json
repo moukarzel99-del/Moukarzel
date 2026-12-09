@@ -1,0 +1,14 @@
+{
+  "name": "addadi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checks a private generator bill in Lebanon against the official monthly tariff",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
