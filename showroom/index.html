@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aldervane residence showroom</title>
+<meta name="claude:search" content="An immersive 3D showroom for a property developer. You walk down a dark, lit hall to a wall of framed projects, step into one, choose a home on the building, see its floor plan as a cut-away model, then walk through the rooms one viewpoint at a time. Dark, warm and quiet, like a gallery at night. Also called a virtual tour, real estate walkthrough or off-plan sales site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&amp;family=Josefin+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="boot">
+
+<div id="stage">
+  <canvas id="gl" aria-label="Interactive 3D view. Every place it shows can also be reached from the links on the page."></canvas>
+  <canvas id="ghost" aria-hidden="true"></canvas>
+  <div id="labels"></div>
+  <div class="tour-bar">
+    <button type="button" class="bar-btn" id="tour-back"><span aria-hidden="true">←</span> <span id="tour-back-label">Back</span></button>
+    <button type="button" class="bar-btn" id="tour-next"><span id="tour-next-label">Next</span> <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<header class="chrome">
+  <div class="chrome-left">
+    <a class="brand" href="#gallery" id="brand-link">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="3.5" y="3.5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.5 23 16 8.5 22.5 23M12.3 17h7.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <span class="brand-text"><span id="brand-name"></span><small id="brand-desc"></small></span>
+    </a>
+    <a class="up-link" id="up-link" href="#gallery"></a>
+  </div>
+  <nav class="chrome-nav" aria-label="Site">
+    <button type="button" class="nav-link" id="open-availability">Availability</button>
+    <button type="button" class="nav-link wide-only" id="open-visit">Arrange a visit</button>
+  </nav>
+</header>
+
+<main>
+  <section class="ui ui-hall" aria-label="Gallery of projects">
+    <h1 class="quote" id="quote"></h1>
+    <div class="hall-foot" id="hall-foot">
+      <p class="eyebrow">Choose a residence to step inside</p>
+      <ul class="hall-list" id="hall-list"></ul>
+    </div>
+  </section>
+
+  <section class="ui ui-project" aria-label="Project">
+    <div class="project-copy">
+      <p class="eyebrow" id="p-place"></p>
+      <h1 class="display" id="p-name"></h1>
+      <p class="meta" id="p-meta"></p>
+      <p class="lede" id="p-line"></p>
+    </div>
+    <div class="angles" id="p-angles" role="group" aria-label="Views of the building"></div>
+    <a class="cta" id="p-step" href="#gallery">Step inside <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="ui ui-chooser" aria-label="Choose a home">
+    <div class="chooser-copy">
+      <h1 class="display small" id="c-title"></h1>
+      <ul class="legend">
+        <li data-status="available">Available</li>
+        <li data-status="reserved">Reserved</li>
+        <li data-status="sold">Sold</li>
+      </ul>
+    </div>
+    <div class="unit-card" id="unit-card" hidden>
+      <p class="eyebrow" id="uc-floor"></p>
+      <p class="unit-card-name" id="uc-name"></p>
+      <p class="meta" id="uc-specs"></p>
+      <p class="status" id="uc-status"></p>
+    </div>
+  </section>
+
+  <section class="ui ui-plan" aria-label="Floor plan">
+    <div class="plan-copy" id="plan-copy">
+      <p class="eyebrow" id="a-floor"></p>
+      <h1 class="display" id="a-name"></h1>
+      <dl class="specs" id="a-specs"></dl>
+      <div class="plan-actions">
+        <a class="cta solid" id="a-enter" href="#gallery">Come in <span aria-hidden="true">→</span></a>
+        <button type="button" class="text-link" id="a-visit">Arrange a visit</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" id="tour-panel" aria-label="Walkthrough">
+    <p class="crumbs"><span id="t-project"></span><i>/</i><span id="t-home"></span></p>
+    <h2 class="room-name" id="t-room"></h2>
+    <p class="room-note" id="t-note"></p>
+    <div class="minimap" id="minimap">
+      <canvas id="mm-img" role="img" aria-label="Floor plan of this home, north at the top"></canvas>
+      <div id="mm-dots"></div>
+      <div class="mm-you" id="mm-you"><i></i></div>
+      <span class="mm-north" aria-hidden="true">N</span>
+      <span class="mm-scale" id="mm-scale" aria-hidden="true"><i></i>5 m</span>
+    </div>
+    <ul class="room-links" id="t-links"></ul>
+    <div class="panel-foot">
+      <p class="panel-specs" id="t-specs"></p>
+      <button type="button" class="cta ink" id="t-visit">Arrange a visit</button>
+      <p class="hint" id="t-hint">Drag the view to look around.</p>
+    </div>
+  </aside>
+</main>
+
+<div class="sheet" id="availability" role="dialog" aria-modal="true" aria-labelledby="av-title" hidden>
+  <div class="sheet-inner">
+    <button type="button" class="sheet-close" data-close aria-label="Close">Close</button>
+    <p class="eyebrow">Schedule of homes</p>
+    <h2 class="display small" id="av-title">Availability</h2>
+    <div id="av-body"></div>
+    <p class="sheet-note">Areas are measured to the inside face of the external walls. Prices on request.</p>
+  </div>
+</div>
+
+<div class="sheet" id="visit" role="dialog" aria-modal="true" aria-labelledby="visit-title" hidden>
+  <div class="sheet-inner">
+    <button type="button" class="sheet-close" data-close aria-label="Close">Close</button>
+    <p class="eyebrow" id="visit-context"></p>
+    <h2 class="display small" id="visit-title">Arrange a visit</h2>
+    <p class="lede">Tell us which home you would like to see. We reply the same day and meet you at the sales gallery.</p>
+    <a class="cta solid" id="visit-wa" href="https://wa.me/" target="_blank" rel="noopener">Message us on WhatsApp <span aria-hidden="true">→</span></a>
+    <dl class="contact">
+      <div><dt>Telephone</dt><dd id="visit-phone"></dd></div>
+      <div><dt>Email</dt><dd id="visit-email"></dd></div>
+    </dl>
+  </div>
+</div>
+
+<div id="loader" role="status" aria-live="polite">
+  <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><rect x="3.5" y="3.5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1"/><path d="M9.5 23 16 8.5 22.5 23M12.3 17h7.4" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  <p id="loader-text">Lighting the gallery</p>
+  <div class="loader-line"><i id="loader-bar"></i></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
