@@ -44,6 +44,9 @@ schedule. Two samples are in `samples/`; the Revit one has a few mistakes in it 
 The element ID (`revit_element_id`) is Revit's Element ID or Type Mark, or the Item Code of an Excel BOQ. Use the same one in
 every export: it is how an item is found again. `1,234.50 m²` becomes `1234.5` and `m2`, and lengths in mm or cm become metres.
 
+The Excel reader (`xlsx`) installs from `cdn.sheetjs.com`, its maker's own site: the copy on npm is old and has known
+security holes.
+
 An Engineer imports quantities only, never rates. The file is read in the browser and is not stored.
 
 ## Who may do what
