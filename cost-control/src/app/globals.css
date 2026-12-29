@@ -14,6 +14,8 @@
   --color-tint: #e5f0ec;
   --color-danger: #b3261e;
   --color-danger-tint: #fbeae9;
+  --color-warning: #b07400;
+  --color-warning-tint: #fdf1d8;
 }
 
 @layer base {

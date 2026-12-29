@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { logOut } from "@/app/(auth)/actions";
 import { ROLES, type Role } from "@/lib/roles";
 import { getMember, getProjects } from "@/lib/session";
@@ -9,10 +10,12 @@ export function Navbar() {
   return (
     <header className="border-b border-line-strong bg-surface">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3">
-        <Logo />
+        <Link href="/">
+          <Logo />
+        </Link>
         {/* On a phone the switcher takes the second row */}
-        <div className="order-last w-full sm:order-none sm:w-auto sm:min-w-64">
-          <Suspense fallback={<div className="h-10 bg-line" />}>
+        <div className="order-last w-full sm:order-none sm:w-auto">
+          <Suspense fallback={<div className="h-10 bg-line sm:w-96" />}>
             <Projects />
           </Suspense>
         </div>

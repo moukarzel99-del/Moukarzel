@@ -9,7 +9,7 @@ begin;
 create type public.app_role as enum ('PM', 'QS', 'Engineer');
 create type public.variation_status as enum ('Pending', 'Approved', 'Rejected');
 create type public.certificate_status as enum ('Draft', 'Submitted', 'Approved', 'Paid');
-create type public.quantity_source as enum ('Manual', 'Revit');
+create type public.quantity_source as enum ('Manual', 'Revit', 'Excel');
 
 -- --------------------------------------------------------------- tables ----
 
@@ -67,9 +67,10 @@ create table public.feasibility_models (
 create table public.boq_items (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.projects (id) on delete cascade,
-  -- CSI MasterFormat: "03 30 00", or "03 30 00.10" to split one section
-  csi_code text not null check (csi_code ~ '^\d{2} \d{2} \d{2}(\.\d{2})?$'),
-  csi_division text generated always as (left(csi_code, 2)) stored,
+  -- CSI MasterFormat ("03", "03 30 00", "03 30 00.10") or a Revit assembly code ("B2010").
+  -- Several items may share one. Empty until someone codes the item.
+  division_code text check (division_code <> ''),
+  csi_division text generated always as (case when division_code ~ '^\d{2}' then left(division_code, 2) end) stored,
   description text not null,
   unit text not null,
   quantity numeric(16, 3) not null default 0 check (quantity >= 0),
@@ -79,11 +80,12 @@ create table public.boq_items (
   approved_variations numeric(16, 2) not null default 0,
   revised_amount numeric(16, 2) generated always as (quantity * unit_rate + approved_variations) stored,
   quantity_source public.quantity_source not null default 'Manual',
-  revit_reference text,
+  -- What an import finds the item by: Revit element ID or type mark, or the item code of an Excel BOQ
+  revit_element_id text check (revit_element_id <> ''),
   revit_synced_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (project_id, csi_code),
+  unique (project_id, revit_element_id),
   unique (id, project_id)
 );
 
@@ -144,6 +146,7 @@ create table public.monthly_progress (
   unique (project_id, month)
 );
 
+create index boq_items_division_idx on public.boq_items (project_id, division_code);
 create index variations_boq_item_idx on public.variations (boq_item_id, project_id);
 create index variations_requested_by_idx on public.variations (requested_by);
 create index variations_decided_by_idx on public.variations (decided_by);
@@ -263,7 +266,7 @@ as $$
 declare
   -- What a Revit import may change, plus the columns the database fills in itself
   import_columns constant text[] := array[
-    'quantity', 'quantity_source', 'revit_reference', 'revit_synced_at',
+    'quantity', 'quantity_source', 'revit_element_id', 'revit_synced_at',
     'updated_at', 'csi_division', 'original_amount', 'revised_amount'
   ];
 begin
@@ -366,6 +369,67 @@ create trigger touch_updated_at before update on public.payment_certificates
   for each row execute function private.touch_updated_at();
 create trigger touch_updated_at before update on public.monthly_progress
   for each row execute function private.touch_updated_at();
+
+-- -------------------------------------------------------------- import ----
+
+-- Saves the rows of a Revit schedule or an Excel BOQ, all of them or none.
+-- An element ID the project already has: only its quantity changes. The rate, the approved
+-- variations, the description and the unit stay. Any other row becomes a new BOQ item.
+-- Runs as the person who calls it, so the access rules and guard_boq_item apply too.
+create function public.import_boq_items(target_project uuid, items jsonb, source public.quantity_source)
+returns table (added integer, updated integer, unchanged integer)
+language plpgsql set search_path = ''
+as $$
+begin
+  if (private.user_role() in ('PM', 'QS', 'Engineer')) is not true then
+    raise exception 'Only a PM, QS or Engineer can import.' using errcode = '42501';
+  end if;
+
+  -- One import at a time in each project
+  perform pg_advisory_xact_lock(hashtextextended(target_project::text, 0));
+
+  with file as (
+    select
+      nullif(btrim(r.revit_element_id), '') as revit_element_id,
+      nullif(btrim(r.division_code), '') as division_code,
+      nullif(btrim(r.description), '') as description,
+      nullif(btrim(r.unit), '') as unit,
+      round(r.quantity, 3) as quantity,
+      coalesce(r.unit_rate, 0) as unit_rate
+    from jsonb_to_recordset(items) as r (
+      revit_element_id text, division_code text, description text, unit text, quantity numeric, unit_rate numeric
+    )
+  ), matched as (
+    select file.*, item.id as item_id, item.quantity as old_quantity,
+      item.description as old_description, item.unit as old_unit
+    from file
+    left join public.boq_items item
+      on item.project_id = target_project and item.revit_element_id = file.revit_element_id
+  ), saved as (
+    insert into public.boq_items as item (
+      project_id, revit_element_id, division_code, description, unit,
+      quantity, unit_rate, quantity_source, revit_synced_at
+    )
+    select target_project, revit_element_id, division_code, coalesce(description, old_description), coalesce(unit, old_unit),
+      quantity, unit_rate, source, case when source = 'Revit' then now() end
+    from matched
+    on conflict (project_id, revit_element_id) do update set
+      quantity = excluded.quantity,
+      quantity_source = excluded.quantity_source,
+      revit_synced_at = coalesce(excluded.revit_synced_at, item.revit_synced_at)
+  )
+  select
+    count(*) filter (where item_id is null),
+    count(*) filter (where old_quantity <> quantity),
+    count(*) filter (where old_quantity = quantity)
+  into added, updated, unchanged
+  from matched;
+
+  return next;
+end $$;
+
+revoke execute on function public.import_boq_items(uuid, jsonb, public.quantity_source) from public, anon;
+grant execute on function public.import_boq_items(uuid, jsonb, public.quantity_source) to authenticated;
 
 -- ---------------------------------------------------- row level security ----
 --

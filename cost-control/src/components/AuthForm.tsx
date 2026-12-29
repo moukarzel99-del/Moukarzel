@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useId, type ReactNode } from "react";
 import Link from "next/link";
 import { logIn, signUp, type FormState } from "@/app/(auth)/actions";
 import { ROLES } from "@/lib/roles";
@@ -93,14 +93,15 @@ export function SignupForm() {
 }
 
 function Field({ label, name, hint, type = "text", ...rest }: { label: string; name: string; hint?: string } & React.ComponentProps<"input">) {
-  const hintId = hint ? `${name}-hint` : undefined;
+  const id = useId(); // Next.js keeps the other form hidden in the document, so a plain id could be there twice
+  const hintId = hint ? `${id}hint` : undefined;
   return (
     <div>
-      <label htmlFor={name} className="font-medium">
+      <label htmlFor={id} className="font-medium">
         {label}
       </label>
       <input
-        id={name}
+        id={id}
         name={name}
         type={type}
         required

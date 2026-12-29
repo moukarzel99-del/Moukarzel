@@ -16,16 +16,16 @@ export type Database = {
         Row: {
           approved_variations: number;
           created_at: string;
-          csi_code: string;
           csi_division: string | null;
           description: string;
+          division_code: string | null;
           id: string;
           original_amount: number | null;
           project_id: string;
           quantity: number;
           quantity_source: Database["public"]["Enums"]["quantity_source"];
           revised_amount: number | null;
-          revit_reference: string | null;
+          revit_element_id: string | null;
           revit_synced_at: string | null;
           unit: string;
           unit_rate: number;
@@ -35,16 +35,16 @@ export type Database = {
         Insert: {
           approved_variations?: number;
           created_at?: string;
-          csi_code: string;
           csi_division?: never;
           description: string;
+          division_code?: string | null;
           id?: string;
           original_amount?: never;
           project_id: string;
           quantity?: number;
           quantity_source?: Database["public"]["Enums"]["quantity_source"];
           revised_amount?: never;
-          revit_reference?: string | null;
+          revit_element_id?: string | null;
           revit_synced_at?: string | null;
           unit: string;
           unit_rate?: number;
@@ -53,16 +53,16 @@ export type Database = {
         Update: {
           approved_variations?: number;
           created_at?: string;
-          csi_code?: string;
           csi_division?: never;
           description?: string;
+          division_code?: string | null;
           id?: string;
           original_amount?: never;
           project_id?: string;
           quantity?: number;
           quantity_source?: Database["public"]["Enums"]["quantity_source"];
           revised_amount?: never;
-          revit_reference?: string | null;
+          revit_element_id?: string | null;
           revit_synced_at?: string | null;
           unit?: string;
           unit_rate?: number;
@@ -426,12 +426,23 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      import_boq_items: {
+        Args: {
+          items: Json;
+          source: Database["public"]["Enums"]["quantity_source"];
+          target_project: string;
+        };
+        Returns: {
+          added: number;
+          unchanged: number;
+          updated: number;
+        }[];
+      };
     };
     Enums: {
       app_role: "PM" | "QS" | "Engineer";
       certificate_status: "Draft" | "Submitted" | "Approved" | "Paid";
-      quantity_source: "Manual" | "Revit";
+      quantity_source: "Manual" | "Revit" | "Excel";
       variation_status: "Pending" | "Approved" | "Rejected";
     };
     CompositeTypes: {
@@ -562,7 +573,7 @@ export const Constants = {
     Enums: {
       app_role: ["PM", "QS", "Engineer"],
       certificate_status: ["Draft", "Submitted", "Approved", "Paid"],
-      quantity_source: ["Manual", "Revit"],
+      quantity_source: ["Manual", "Revit", "Excel"],
       variation_status: ["Pending", "Approved", "Rejected"],
     },
   },

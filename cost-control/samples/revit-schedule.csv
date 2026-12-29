@@ -1,0 +1,15 @@
+Quantity Schedule - Level 0 to 6,,,,,,
+Type Mark,Family and Type,Assembly Code,Count,Area,Volume,Length
+,,,,,,
+W-BLK,Basic Wall: Concrete Block 200mm,B2010,412,"12,140.50 m²","2,428.10 m³","3,960.00 m"
+RF-MEM,Basic Roof: Membrane on Slab,B3010,14,"2,150.00 m²",12.90 m³,
+WN-01,Aluminium Window: Double Glazed,B2020,486,"1,512.75 m²",,
+FN-PL,Finish: Cement Plaster,C3010,890,"27,300.00 m²",546.00 m³,
+FN-TL,Finish: Porcelain Tile 80x80,C3020,640,"9,850.00 m²",147.75 m³,
+W-GYP,Basic Wall: Gypsum Partition 100mm,C1010,96,"1,284.60 m²",128.46 m³,428.20 m
+CL-GYP,Compound Ceiling: Gypsum Board,C3030,118,"3,406.00 m²",42.58 m³,
+RL-01,,C2010,22,86.40 m²,,72.00 m
+SK-01,Finish: Skirting Tile,C3020,310,0.00 m²,,"4,120.00 m"
+W-STN,Basic Wall: Stone Cladding 30mm,B2010,38,640.00 m²,19.20 m³,
+W-STN,Basic Wall: Stone Cladding 30mm,B2010,17,285.50 m²,8.57 m³,
+Grand total: 3043,,,3043,"58,655.75 m²","3,333.56 m³","8,580.20 m"

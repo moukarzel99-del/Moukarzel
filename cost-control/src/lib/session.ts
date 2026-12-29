@@ -3,9 +3,8 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { PROJECT_COOKIE } from "./project-cookie";
 import type { Role } from "./roles";
-
-export const PROJECT_COOKIE = "project";
 
 export type Member = { name: string; email: string; role: Role | null };
 

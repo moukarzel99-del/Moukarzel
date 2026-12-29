@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { PROJECT_COOKIE, projectCookieOptions } from "@/lib/project-cookie";
 import { supabaseEnv } from "./env";
 
 const SIGNED_OUT_PAGES = ["/login", "/signup"];
@@ -36,6 +37,12 @@ export async function updateSession(request: NextRequest) {
 
   if (!user && !signedOutPage) return redirectTo("/login");
   if (user && signedOutPage) return redirectTo("/");
+
+  // Opened from a link: that project is now the one the other pages show too
+  const project = path.match(/^\/projects\/([0-9a-f-]{36})\//)?.[1];
+  if (project && request.cookies.get(PROJECT_COOKIE)?.value !== project) {
+    response.cookies.set(PROJECT_COOKIE, project, projectCookieOptions);
+  }
   return response;
 
   // A redirect is a new response, so it must carry the renewed session along.

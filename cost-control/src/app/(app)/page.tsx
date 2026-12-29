@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Message, NoRole } from "@/components/Message";
 import { getMember, getProjects } from "@/lib/session";
 
 // The landing page after login. The dashboards replace it in the next phase.
@@ -13,13 +14,7 @@ export default function HomePage() {
 async function CurrentProject() {
   const [member, { current }] = await Promise.all([getMember(), getProjects()]);
 
-  if (!member.role) {
-    return (
-      <Message title="Your account has no role yet">
-        Ask a project manager to give you one. Until then you cannot see any project.
-      </Message>
-    );
-  }
+  if (!member.role) return <NoRole />;
   if (!current) {
     return <Message title="No projects yet">Projects appear here once a project manager adds one.</Message>;
   }
@@ -43,15 +38,6 @@ async function CurrentProject() {
           </div>
         ))}
       </dl>
-    </>
-  );
-}
-
-function Message({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <>
-      <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-      <p className="mt-4 max-w-prose text-muted">{children}</p>
     </>
   );
 }

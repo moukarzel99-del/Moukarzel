@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import type { AuthError } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
 import { isRole } from "@/lib/roles";
-import { PROJECT_COOKIE } from "@/lib/session";
+import { PROJECT_COOKIE } from "@/lib/project-cookie";
 
 export type FormState = {
   error?: string;

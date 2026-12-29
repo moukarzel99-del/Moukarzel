@@ -21,7 +21,7 @@ select results_eq(
 insert into projects (id, code, name, units, gross_floor_area_m2, start_date, end_date) values
   ('b0000000-0000-4000-8000-000000000001', 'T-1', 'Test one', 10, 1000, '2026-01-01', '2027-01-01'),
   ('b0000000-0000-4000-8000-000000000002', 'T-2', 'Test two', 10, 1000, '2026-01-01', '2027-01-01');
-insert into boq_items (id, project_id, csi_code, description, unit, quantity, unit_rate) values
+insert into boq_items (id, project_id, division_code, description, unit, quantity, unit_rate) values
   ('c0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', '03 30 00', 'Concrete', 'm3', 100, 150),
   ('c0000000-0000-4000-8000-000000000002', 'b0000000-0000-4000-8000-000000000001', '09 91 23', 'Paint', 'm2', 1000, 5);
 insert into feasibility_models (project_id, name, expected_sales, land_cost, construction_cost, contingency_percent, other_cost)
@@ -31,8 +31,12 @@ insert into monthly_progress (project_id, month, planned_cost, planned_progress_
 
 select results_eq($$ select total_cost, profit from feasibility_models where name = 'Base' $$,
   $$ values (750000.00, 250000.00) $$, 'feasibility adds up cost and profit');
-select throws_ok($$ insert into boq_items (project_id, csi_code, description, unit)
-  values ('b0000000-0000-4000-8000-000000000001', '033000', 'x', 'm3') $$, '23514', null, 'a badly written CSI code is refused');
+select lives_ok($$ insert into boq_items (project_id, division_code, description, unit) values
+  ('b0000000-0000-4000-8000-000000000002', 'B2010', 'Wall', 'm2'), ('b0000000-0000-4000-8000-000000000002', 'B2010', 'Parapet', 'm2'),
+  ('b0000000-0000-4000-8000-000000000002', '03 30 00', 'Concrete', 'm3'), ('b0000000-0000-4000-8000-000000000002', null, 'Not coded yet', 'm') $$,
+  'items may share a code, carry a Revit assembly code, or have none');
+select results_eq($$ select csi_division from boq_items where project_id = 'b0000000-0000-4000-8000-000000000002' order by description $$,
+  array['03', null, null, null], 'only a CSI code gives a CSI division');
 select throws_ok($$ insert into variations (project_id, boq_item_id, variation_no, title, amount)
   values ('b0000000-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-000000000001', 'X', 'x', 1) $$,
   '23503', null, 'a variation cannot point at another project''s BOQ item');
@@ -57,16 +61,14 @@ select is((select count(*)::int from feasibility_models), 0, 'Engineer sees no f
 select is((select count(*)::int from payment_certificates), 0, 'Engineer sees no certificates');
 select is((select count(*)::int from monthly_progress), 0, 'Engineer sees no progress costs');
 select is((select count(*)::int from profiles), 1, 'Engineer sees only their own profile');
-select lives_ok($$ update boq_items set quantity = 120, revit_reference = 'STR-A' where id = 'c0000000-0000-4000-8000-000000000001' $$, 'Engineer updates a quantity');
+select lives_ok($$ update boq_items set quantity = 120, revit_element_id = 'STR-A' where id = 'c0000000-0000-4000-8000-000000000001' $$, 'Engineer updates a quantity');
 select results_eq($$ select quantity_source::text, revit_synced_at is not null, original_amount from boq_items where id = 'c0000000-0000-4000-8000-000000000001' $$,
   $$ values ('Revit', true, 18000.00) $$, 'the import is marked as Revit and the amount follows');
 select throws_ok($$ update boq_items set unit_rate = 1 where id = 'c0000000-0000-4000-8000-000000000001' $$, '42501', null, 'Engineer cannot change a rate');
 select throws_ok($$ update boq_items set description = 'x' where id = 'c0000000-0000-4000-8000-000000000001' $$, '42501', null, 'Engineer cannot change a description');
 select throws_ok($$ update boq_items set approved_variations = 9 where id = 'c0000000-0000-4000-8000-000000000001' $$, '42501', null, 'Engineer cannot type in approved variations');
-select lives_ok($$ insert into boq_items (project_id, csi_code, description, unit, quantity) values ('b0000000-0000-4000-8000-000000000001', '04 22 00', 'Block', 'm2', 50) $$, 'Engineer imports a new item');
-select throws_ok($$ insert into boq_items (project_id, csi_code, description, unit, quantity, unit_rate) values ('b0000000-0000-4000-8000-000000000001', '05 12 00', 'Steel', 'kg', 50, 3) $$, '42501', null, 'Engineer cannot import a rate');
-select lives_ok($$ insert into boq_items (project_id, csi_code, description, unit, quantity) values ('b0000000-0000-4000-8000-000000000001', '04 22 00', 'Block', 'm2', 60)
-  on conflict (project_id, csi_code) do update set quantity = excluded.quantity $$, 'Engineer imports the same item again');
+select lives_ok($$ insert into boq_items (project_id, division_code, description, unit, quantity) values ('b0000000-0000-4000-8000-000000000001', '04 22 00', 'Block', 'm2', 50) $$, 'Engineer imports a new item');
+select throws_ok($$ insert into boq_items (project_id, division_code, description, unit, quantity, unit_rate) values ('b0000000-0000-4000-8000-000000000001', '05 12 00', 'Steel', 'kg', 50, 3) $$, '42501', null, 'Engineer cannot import a rate');
 select is(pg_temp.changed($$ delete from boq_items $$), 0, 'Engineer deletes no BOQ item');
 select lives_ok($$ insert into variations (id, project_id, boq_item_id, variation_no, title, amount, requested_by) values
   ('d0000000-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000001', 'V1', 'one', 1000, 'a0000000-0000-4000-8000-000000000001') $$, 'Engineer adds a pending variation');
@@ -86,7 +88,7 @@ select lives_ok($$ update profiles set full_name = 'Eli E.' where id = 'a0000000
 select pg_temp.login(2);
 select lives_ok($$ update boq_items set unit_rate = 160, quantity = 100 where id = 'c0000000-0000-4000-8000-000000000001' $$, 'QS changes a rate');
 select throws_ok($$ update boq_items set approved_variations = 9 where id = 'c0000000-0000-4000-8000-000000000001' $$, '42501', null, 'QS cannot type in approved variations');
-select throws_ok($$ insert into boq_items (project_id, csi_code, description, unit, approved_variations) values ('b0000000-0000-4000-8000-000000000001', '05 12 00', 'Steel', 'kg', 5) $$, '42501', null, 'nor add an item with them');
+select throws_ok($$ insert into boq_items (project_id, division_code, description, unit, approved_variations) values ('b0000000-0000-4000-8000-000000000001', '05 12 00', 'Steel', 'kg', 5) $$, '42501', null, 'nor add an item with them');
 select lives_ok($$ update feasibility_models set land_cost = 210000 where name = 'Base' $$, 'QS changes feasibility');
 select lives_ok($$ insert into feasibility_models (project_id, name) values ('b0000000-0000-4000-8000-000000000001', 'Second') $$, 'QS adds feasibility');
 select lives_ok($$ insert into variations (id, project_id, boq_item_id, variation_no, title, amount) values
@@ -134,6 +136,46 @@ select ok((select count(*) from profiles) >= 4, 'PM reads all profiles');
 select lives_ok($$ update profiles set role = 'QS' where id = 'a0000000-0000-4000-8000-000000000004' $$, 'PM changes someone''s role');
 select lives_ok($$ insert into monthly_progress (project_id, month, planned_cost, planned_progress_percent) values ('b0000000-0000-4000-8000-000000000001', '2026-02-01', 1, 2) $$, 'PM adds progress');
 
+-- -------------------------------------------------------------- import ----
+create function pg_temp.import(items jsonb, source text default 'Revit') returns text language sql as $$
+  select added || ' added, ' || updated || ' updated, ' || unchanged || ' unchanged'
+  from public.import_boq_items('b0000000-0000-4000-8000-000000000001', items, source::public.quantity_source)
+$$;
+
+select pg_temp.login(2);
+select is(pg_temp.import('[
+  {"revit_element_id": " W1 ", "division_code": "04 22 00", "description": "Block wall", "unit": "m2", "quantity": 100.1234, "unit_rate": 20},
+  {"revit_element_id": "D1", "division_code": "", "description": "Door", "unit": "no", "quantity": 5},
+  {"description": "No element ID", "unit": "m", "quantity": 7, "unit_rate": 3}]', 'Excel'), '3 added, 0 updated, 0 unchanged', 'QS imports three new items');
+select results_eq($$ select description, division_code, quantity, unit_rate, quantity_source::text, revit_synced_at is null
+  from boq_items where project_id = 'b0000000-0000-4000-8000-000000000001' and revit_element_id in ('W1', 'D1') order by 1 $$,
+  $$ values ('Block wall', '04 22 00', 100.123, 20.00, 'Excel', true), ('Door', null, 5.000, 0.00, 'Excel', true) $$, 'with the figures of the file');
+select lives_ok($$ insert into variations (id, project_id, boq_item_id, variation_no, title, amount)
+  select 'd0000000-0000-4000-8000-000000000003', project_id, id, 'V3', 'three', 500 from boq_items where revit_element_id = 'W1' and project_id = 'b0000000-0000-4000-8000-000000000001' $$, 'a variation on one of them');
+select pg_temp.login(1);
+select lives_ok($$ update variations set status = 'Approved' where id = 'd0000000-0000-4000-8000-000000000003' $$, 'gets approved');
+
+select pg_temp.login(2);
+select is(pg_temp.import('[
+  {"revit_element_id": "W1", "division_code": "99", "description": "Other name", "unit": "m2", "quantity": 120, "unit_rate": 999},
+  {"revit_element_id": "D1", "quantity": 5},
+  {"revit_element_id": "W2", "description": "New wall", "unit": "m2", "quantity": 1}]'), '1 added, 1 updated, 1 unchanged', 'QS imports again');
+select results_eq($$ select description, division_code, quantity, unit_rate, approved_variations, revised_amount, quantity_source::text, revit_synced_at is not null
+  from boq_items where project_id = 'b0000000-0000-4000-8000-000000000001' and revit_element_id = 'W1' $$,
+  $$ values ('Block wall', '04 22 00', 120.000, 20.00, 500.00, 2900.00, 'Revit', true) $$, 'only the quantity changes; rate and approved variations stay');
+select throws_ok($$ select pg_temp.import('[{"revit_element_id": "W3", "description": "a", "unit": "m2", "quantity": 1}, {"revit_element_id": "W3", "description": "a", "unit": "m2", "quantity": 2}]') $$,
+  '21000', null, 'the same element ID twice in one file is refused');
+select throws_ok($$ select pg_temp.import('[{"revit_element_id": "W4", "description": "a", "unit": "m2", "quantity": 1}, {"revit_element_id": "W5", "unit": "m2", "quantity": 2}]') $$,
+  '23502', null, 'a new item without a description is refused');
+select throws_ok($$ select pg_temp.import('[{"revit_element_id": "W4", "description": "a", "unit": "m2", "quantity": -1}]') $$, '23514', null, 'and so is a negative quantity');
+select is((select count(*)::int from boq_items where revit_element_id in ('W3', 'W4', 'W5') and project_id = 'b0000000-0000-4000-8000-000000000001'), 0, 'a refused import saves nothing at all');
+
+select pg_temp.login(3);
+select is(pg_temp.import('[{"revit_element_id": "W1", "quantity": 130}, {"revit_element_id": "W6", "description": "Wall", "unit": "m2", "quantity": 2}]', 'Excel'),
+  '1 added, 1 updated, 0 unchanged', 'Engineer imports quantities');
+select is((select unit_rate from boq_items where project_id = 'b0000000-0000-4000-8000-000000000001' and revit_element_id = 'W1'), 20.00, 'and the QS''s rate stays');
+select throws_ok($$ select pg_temp.import('[{"revit_element_id": "W7", "description": "Wall", "unit": "m2", "quantity": 2, "unit_rate": 5}]') $$, '42501', null, 'Engineer cannot import a rate');
+
 -- ---------------------------------------- what is approved stays closed ----
 select pg_temp.login(2);
 select is(pg_temp.changed($$ update variations set amount = 99999 where id = 'd0000000-0000-4000-8000-000000000001' $$), 0, 'QS cannot change an approved variation');
@@ -144,9 +186,11 @@ select pg_temp.login(1);
 select is(pg_temp.changed($$ delete from profiles where id = 'a0000000-0000-4000-8000-000000000003' $$), 1, 'PM removes the Engineer');
 select pg_temp.login(3);
 select is((select count(*)::int from projects) + (select count(*)::int from boq_items), 0, 'who then sees nothing');
+select throws_ok($$ select pg_temp.import('[]') $$, '42501', 'Only a PM, QS or Engineer can import.', 'and cannot import');
 select set_config('role', 'anon', true), set_config('request.jwt.claims', '{"role":"anon"}', true);
 select throws_ok($$ select * from public.projects $$, '42501', null, 'a visitor cannot read projects');
 select throws_ok($$ select * from public.profiles $$, '42501', null, 'a visitor cannot read profiles');
+select throws_ok($$ select * from public.import_boq_items('b0000000-0000-4000-8000-000000000001', '[]', 'Revit') $$, '42501', null, 'a visitor cannot import');
 
 select pg_temp.login(1);
 select is(pg_temp.changed($$ delete from projects where id = 'b0000000-0000-4000-8000-000000000001' $$), 1, 'PM deletes a whole project');
